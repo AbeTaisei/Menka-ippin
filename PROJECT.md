@@ -37,9 +37,9 @@
 
 ## 現在の実装状況（2026-12-10 調査）
 
-### 現在の作業状況（2026-12-10）
+### 現在の作業状況（2026-12-12）
 
-- `main`と`origin/main`は初回コミット `e14b1ff` のままです。ローカルブランチ `experiment` で採点説明を改善し、現在の変更は未コミット・未pushです。
+- `experiment`での採点説明変更をコミット `2230e81` として `main`へ統合しました。現在の`main`は`origin/main`より1コミット先行していますが、未pushです。
 - 実験内容：写真を採点に使わないこと、入力値による参考点の計算基準、展示用サンプル点数の存在を画面に明記。採点ロジック・データ保存形式は変更していません。
 - `npm.cmd run build` と `npx.cmd tsc --noEmit` は成功。ローカルブラウザーで修行課題の選択から提出・参考点表示までを手動確認しました。全機能・実機・全画面の確認は未完了です。
 - 開発時に説明の手順を統一するプロジェクトSkillを [`.github/skills/menka-ippin-development/SKILL.md`](./.github/skills/menka-ippin-development/SKILL.md) に作成し、[`AGENTS.md`](./AGENTS.md) から必須参照にしました。
