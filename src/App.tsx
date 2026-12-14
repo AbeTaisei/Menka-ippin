@@ -135,6 +135,18 @@ type TrainingAttempt = {
 };
 type TrainingDraft = { challengeId: string; photo: string; ingredients: string; effort: string; impression: string; hintCount: number };
 
+// User-selected images are kept in React state only.  Never put their Data URLs
+// in browser storage, so leaving the site removes them from the prototype.
+const isUploadedImage = (value: unknown): value is string => typeof value === "string" && value.startsWith("data:image/");
+const stripUploadedImages = <T,>(value: T): T => {
+  if (isUploadedImage(value)) return "" as T;
+  if (Array.isArray(value)) return value.map(stripUploadedImages) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, stripUploadedImages(item)])) as T;
+  }
+  return value;
+};
+
 const masters = {
   hana: {
     name: "ハナ師匠",
@@ -327,7 +339,7 @@ export default function App() {
       }
       const saved = localStorage.getItem("menka-experience-v4");
       if (saved) {
-        const data = JSON.parse(saved);
+        const data = stripUploadedImages(JSON.parse(saved));
         setSoloRecords(data.soloRecords ?? []);
         setFamilyDishes(data.familyDishes ?? initialFamily);
         setDraft(normalizeDraft(data.draft ?? {}));
@@ -378,8 +390,39 @@ export default function App() {
   }, [screen, tutorialActive, tutorialStep]);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem("menka-experience-v4", JSON.stringify({ soloRecords, familyDishes, draft, savedDrafts, goals, goalPlans, learnedTips, quickRamens, trainingAttempts, trainingDraft, supremeCups, currentSupremeId, supremeTrials, nextSupremeIdeas, rememberedTips, group }));
+    if (hydrated) {
+      const experience = stripUploadedImages({ soloRecords, familyDishes, draft, savedDrafts, goals, goalPlans, learnedTips, quickRamens, trainingAttempts, trainingDraft, supremeCups, currentSupremeId, supremeTrials, nextSupremeIdeas, rememberedTips, group });
+      localStorage.setItem("menka-experience-v4", JSON.stringify(experience));
+    }
   }, [hydrated, soloRecords, familyDishes, draft, savedDrafts, goals, goalPlans, learnedTips, quickRamens, trainingAttempts, trainingDraft, supremeCups, currentSupremeId, supremeTrials, nextSupremeIdeas, rememberedTips, group]);
+
+  useEffect(() => {
+    const clearUploadedImagesOnLeave = () => {
+      // This also cleans up data saved by an older version of the prototype.
+      const saved = localStorage.getItem("menka-experience-v4");
+      if (saved) {
+        try {
+          localStorage.setItem("menka-experience-v4", JSON.stringify(stripUploadedImages(JSON.parse(saved))));
+        } catch {
+          localStorage.removeItem("menka-experience-v4");
+        }
+      }
+      setDraft((current) => ({ ...current, photo: "" }));
+      setSavedDrafts((current) => current.map((item) => ({ ...item, photo: "" })));
+      setSoloRecords((current) => stripUploadedImages(current));
+      setFamilyDishes((current) => stripUploadedImages(current));
+      setQuickRamens((current) => stripUploadedImages(current));
+      setTrainingAttempts((current) => stripUploadedImages(current));
+      setTrainingDraft((current) => ({ ...current, photo: "" }));
+      setSupremeCups((current) => stripUploadedImages(current));
+      setSupremeForm((current) => ({ ...current, image: "" }));
+      setSupremePrototype((current) => current ? { ...current, image: "" } : current);
+      setSupremeTrials((current) => stripUploadedImages(current));
+      setQuickDraft((current) => ({ ...current, image: "" }));
+    };
+    window.addEventListener("pagehide", clearUploadedImagesOnLeave);
+    return () => window.removeEventListener("pagehide", clearUploadedImagesOnLeave);
+  }, []);
 
   const currentMaster = masters[draft.master];
   const selectedSolo = soloRecords.find((record) => record.id === selectedId);
