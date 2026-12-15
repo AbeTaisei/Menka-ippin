@@ -173,9 +173,9 @@ const masters = {
 } satisfies Record<MasterId, { name: string; specialty: string; line: string; challenge: string; color: string }>;
 
 const initialFamily: FamilyDish[] = [
-  { id: "egg", title: "夜更かしたまご", image: "/images/yofukashi-tamago.png", flavor: "醤油", category: "カップラーメン部門", note: "溶き卵を加えた夜食", maker: "kenta", date: "昨夜", registeredAt: "5月24日 23:18", kind: "prototype", reactions: {} },
-  { id: "sudachi", title: "すだち香る塩ラーメン", image: "/images/sudachi-ramen.png", flavor: "塩", category: "一般部門", note: "徳島のすだちを添えた一杯", maker: "tomoko", date: "5月21日", registeredAt: "5月21日 12:40", kind: "signature", score: 90, reactions: {} },
-  { id: "yakitori", title: "昨日の焼き鳥しょうゆ", image: "/images/yakitori-ramen.jpg", flavor: "醤油", category: "一般部門", note: "残った焼き鳥を使った一杯", maker: "tomoko", date: "5月18日", registeredAt: "5月18日 19:22", kind: "prototype", reactions: { "これはうまそう！": ["kenta"] } },
+  { id: "egg", title: "夜更かしたまご", image: "images/yofukashi-tamago.png", flavor: "醤油", category: "カップラーメン部門", note: "溶き卵を加えた夜食", maker: "kenta", date: "昨夜", registeredAt: "5月24日 23:18", kind: "prototype", reactions: {} },
+  { id: "sudachi", title: "すだち香る塩ラーメン", image: "images/sudachi-ramen.png", flavor: "塩", category: "一般部門", note: "徳島のすだちを添えた一杯", maker: "tomoko", date: "5月21日", registeredAt: "5月21日 12:40", kind: "signature", score: 90, reactions: {} },
+  { id: "yakitori", title: "昨日の焼き鳥しょうゆ", image: "images/yakitori-ramen.jpg", flavor: "醤油", category: "一般部門", note: "残った焼き鳥を使った一杯", maker: "tomoko", date: "5月18日", registeredAt: "5月18日 19:22", kind: "prototype", reactions: { "これはうまそう！": ["kenta"] } },
 ];
 
 const emptyDraft: Draft = { master: "hana", choice: "", photo: "", title: "", flavor: "塩", category: "カップラーメン部門", note: "", reflection: "", goal: "", soup: "", noodle: "", toppings: [], location: "", targetSoup: "", targetTraits: [], priorities: [], otherTrait: "", materials: "", amounts: "", method: "", impression: "", improvement: "" };
@@ -183,7 +183,7 @@ const initialSupremeCup: SupremeCup = {
   id: "supreme-demo-1",
   generation: 1,
   title: "いつものすだち塩ラーメン",
-  image: "/images/sudachi-ramen.png",
+  image: "images/sudachi-ramen.png",
   date: "5月24日",
   soup: "あっさり鶏だし塩",
   noodle: "細めのストレート麺・かため",
@@ -242,19 +242,19 @@ const chapters = {lesson: "師匠との修行", myBowl: "私の一杯", exhibitS
 type Chapter = keyof typeof chapters;
 const stages: Chapter[] = ["lesson", "myBowl", "exhibitShare"];
 const trainingChallenges: TrainingChallenge[] = [
-  { id: "sudachi", title: "すだち香る塩ラーメン", image: "/images/sudachi-ramen.png", master: "gen", difficulty: "初級", ingredients: ["塩ラーメン", "すだち", "ねぎ"], focus: "すだちの薄さと重なり、ねぎとの彩り", message: "すだちの爽やかさを生かした一杯だ。どうすればこの見た目に近づけるか、考えてみよう！", hints: ["すだちは薄く切って少しずつ重ねると、見本に近づくぞ", "香りは写真では分からない。食べたときに自分の言葉で確かめよう", "すだちがなければ、レモンでも気軽に試せるよ"] },
-  { id: "sesame", title: "香ばしいごま油ねぎラーメン", image: "/images/negi-yoseru.png", master: "hana", difficulty: "初級", ingredients: ["カップラーメン", "刻みねぎ", "ごま油"], focus: "ねぎを片側に寄せた余白のある盛り付け", message: "ねぎをどこに置くかで、一杯の顔が変わるよ。見本の余白にも注目してね。", hints: ["ねぎは水気を切ってから、片側にふんわり寄せてみよう", "ごま油は少量から。香りの変化は食べた本人が確かめてね", "白ごまを少し加えると、見た目のリズムが生まれるよ"] },
-  { id: "yakitori", title: "焼き鳥しょうゆラーメン", image: "/images/yakitori-ramen.jpg", master: "maki", difficulty: "初級", ingredients: ["しょうゆラーメン", "焼き鳥", "ねぎ"], focus: "身近な惣菜を主役に見せる配置", message: "昨日の一本だって立派な主役。家にあるもので、見本のまとまりを再現してみよう。", hints: ["焼き鳥は串から外し、向きをそろえると盛り付けやすいよ", "たれは最初から全部入れず、味を見ながら使おう", "焼き鳥がなければ、蒸し鶏やハムでも試せるよ"] },
-  { id: "egg-miso", title: "半熟卵の濃厚味噌ラーメン", image: "/images/yofukashi-tamago.png", master: "gen", difficulty: "中級", ingredients: ["味噌ラーメン", "半熟卵", "ねぎ"], focus: "卵の断面と濃いスープの対比", message: "卵の断面をきれいに見せると、濃厚な一杯の中心が決まるぞ。", hints: ["卵は糸を使って切ると断面を整えやすいぞ", "味の濃さは見た目では判断できないから、少しずつ調整しよう", "卵は食べる直前にそっと置こう"] },
-  { id: "corn", title: "バター香るコーンラーメン", image: "/images/vegetable-ramen.jpg", master: "maki", difficulty: "中級", ingredients: ["味噌ラーメン", "コーン", "バター"], focus: "黄色い具材を中央にまとめる構成", message: "冷凍コーンでも大丈夫。身近な材料を、食べたくなる色にまとめよう。", hints: ["コーンは中央に高さを出すと主役に見えるよ", "バターは写真を撮る直前に置くと形が残りやすいよ", "コーンがなければ、細切りの黄パプリカも使えるね"] },
-  { id: "spicy", title: "ピリ辛肉味噌ラーメン", image: "/images/negi-chirasu.png", master: "gen", difficulty: "中級", ingredients: ["味噌ラーメン", "肉味噌", "ねぎ"], focus: "肉味噌を中心にした高さと色のまとまり", message: "辛さは自分の好みでいい。見本の高さと色の組み合わせを観察してみよう。", hints: ["肉味噌は中央に小さな山を作るように置こう", "辛さは写真では分からない。無理せず少量から試そう", "最後にねぎを添えると色が引き締まるぞ"] },
-  { id: "chashu", title: "自家製チャーシューしょうゆラーメン", image: "/images/yakitori-ramen.jpg", master: "gen", difficulty: "上級", ingredients: ["しょうゆラーメン", "チャーシュー", "ねぎ"], focus: "肉の厚みをそろえた扇形の盛り付け", message: "切る厚みと並べる向きまで意識して、一杯の迫力を作ってみよう。", hints: ["チャーシューの厚みをそろえると並びが整うぞ", "煮汁の味は少しずつ調整しよう", "中心を少し重ねると扇形を作りやすい"] },
-  { id: "tanmen", title: "彩り豊かな野菜タンメン", image: "/images/vegetable-ramen.jpg", master: "hana", difficulty: "上級", ingredients: ["塩ラーメン", "季節の野菜", "きくらげ"], focus: "色の異なる野菜を重ねた立体感", message: "色と高さを意識して、どこから見ても楽しい野菜の山を作ろう。", hints: ["同じ色が隣り合わないように盛ると華やかになるよ", "火の通りにくい野菜から順に調理しよう", "器のふちを少し見せると、山盛りでも整って見えるよ"] },
-  { id: "aroma", title: "特製香味油のラーメン", image: "/images/sudachi-ramen.png", master: "maki", difficulty: "上級", ingredients: ["しょうゆラーメン", "香味油", "香味野菜"], focus: "透明な油の輪と薬味の細かな配置", message: "香味油は少しずつ。見た目と、自分で確かめた食後の印象を両方残そう。", hints: ["油は小さなスプーンで数か所に落としてみよう", "香りは写真だけでは分からないから、食後の感想を残そう", "焦がしねぎの油なら身近な材料でも作れるよ"] },
+  { id: "sudachi", title: "すだち香る塩ラーメン", image: "images/sudachi-ramen.png", master: "gen", difficulty: "初級", ingredients: ["塩ラーメン", "すだち", "ねぎ"], focus: "すだちの薄さと重なり、ねぎとの彩り", message: "すだちの爽やかさを生かした一杯だ。どうすればこの見た目に近づけるか、考えてみよう！", hints: ["すだちは薄く切って少しずつ重ねると、見本に近づくぞ", "香りは写真では分からない。食べたときに自分の言葉で確かめよう", "すだちがなければ、レモンでも気軽に試せるよ"] },
+  { id: "sesame", title: "香ばしいごま油ねぎラーメン", image: "images/negi-yoseru.png", master: "hana", difficulty: "初級", ingredients: ["カップラーメン", "刻みねぎ", "ごま油"], focus: "ねぎを片側に寄せた余白のある盛り付け", message: "ねぎをどこに置くかで、一杯の顔が変わるよ。見本の余白にも注目してね。", hints: ["ねぎは水気を切ってから、片側にふんわり寄せてみよう", "ごま油は少量から。香りの変化は食べた本人が確かめてね", "白ごまを少し加えると、見た目のリズムが生まれるよ"] },
+  { id: "yakitori", title: "焼き鳥しょうゆラーメン", image: "images/yakitori-ramen.jpg", master: "maki", difficulty: "初級", ingredients: ["しょうゆラーメン", "焼き鳥", "ねぎ"], focus: "身近な惣菜を主役に見せる配置", message: "昨日の一本だって立派な主役。家にあるもので、見本のまとまりを再現してみよう。", hints: ["焼き鳥は串から外し、向きをそろえると盛り付けやすいよ", "たれは最初から全部入れず、味を見ながら使おう", "焼き鳥がなければ、蒸し鶏やハムでも試せるよ"] },
+  { id: "egg-miso", title: "半熟卵の濃厚味噌ラーメン", image: "images/yofukashi-tamago.png", master: "gen", difficulty: "中級", ingredients: ["味噌ラーメン", "半熟卵", "ねぎ"], focus: "卵の断面と濃いスープの対比", message: "卵の断面をきれいに見せると、濃厚な一杯の中心が決まるぞ。", hints: ["卵は糸を使って切ると断面を整えやすいぞ", "味の濃さは見た目では判断できないから、少しずつ調整しよう", "卵は食べる直前にそっと置こう"] },
+  { id: "corn", title: "バター香るコーンラーメン", image: "images/vegetable-ramen.jpg", master: "maki", difficulty: "中級", ingredients: ["味噌ラーメン", "コーン", "バター"], focus: "黄色い具材を中央にまとめる構成", message: "冷凍コーンでも大丈夫。身近な材料を、食べたくなる色にまとめよう。", hints: ["コーンは中央に高さを出すと主役に見えるよ", "バターは写真を撮る直前に置くと形が残りやすいよ", "コーンがなければ、細切りの黄パプリカも使えるね"] },
+  { id: "spicy", title: "ピリ辛肉味噌ラーメン", image: "images/negi-chirasu.png", master: "gen", difficulty: "中級", ingredients: ["味噌ラーメン", "肉味噌", "ねぎ"], focus: "肉味噌を中心にした高さと色のまとまり", message: "辛さは自分の好みでいい。見本の高さと色の組み合わせを観察してみよう。", hints: ["肉味噌は中央に小さな山を作るように置こう", "辛さは写真では分からない。無理せず少量から試そう", "最後にねぎを添えると色が引き締まるぞ"] },
+  { id: "chashu", title: "自家製チャーシューしょうゆラーメン", image: "images/yakitori-ramen.jpg", master: "gen", difficulty: "上級", ingredients: ["しょうゆラーメン", "チャーシュー", "ねぎ"], focus: "肉の厚みをそろえた扇形の盛り付け", message: "切る厚みと並べる向きまで意識して、一杯の迫力を作ってみよう。", hints: ["チャーシューの厚みをそろえると並びが整うぞ", "煮汁の味は少しずつ調整しよう", "中心を少し重ねると扇形を作りやすい"] },
+  { id: "tanmen", title: "彩り豊かな野菜タンメン", image: "images/vegetable-ramen.jpg", master: "hana", difficulty: "上級", ingredients: ["塩ラーメン", "季節の野菜", "きくらげ"], focus: "色の異なる野菜を重ねた立体感", message: "色と高さを意識して、どこから見ても楽しい野菜の山を作ろう。", hints: ["同じ色が隣り合わないように盛ると華やかになるよ", "火の通りにくい野菜から順に調理しよう", "器のふちを少し見せると、山盛りでも整って見えるよ"] },
+  { id: "aroma", title: "特製香味油のラーメン", image: "images/sudachi-ramen.png", master: "maki", difficulty: "上級", ingredients: ["しょうゆラーメン", "香味油", "香味野菜"], focus: "透明な油の輪と薬味の細かな配置", message: "香味油は少しずつ。見た目と、自分で確かめた食後の印象を両方残そう。", hints: ["油は小さなスプーンで数か所に落としてみよう", "香りは写真だけでは分からないから、食後の感想を残そう", "焦がしねぎの油なら身近な材料でも作れるよ"] },
 ];
 const initialTrainingAttempts: TrainingAttempt[] = [
-  { id: "demo-training-1", challengeId: "sesame", image: "/images/negi-yoseru.png", ingredients: "カップラーメン、刻みねぎ、ごま油", effort: "ねぎを片側に寄せた", impression: "いつもの一杯より見た目がまとまった", score: 82, date: "5月12日", review: "ねぎを寄せた構図が見本に近いね。香りの感じ方は、あなたの感想として大切に残そう。", good: "ねぎの位置と器の余白", next: "ねぎの高さをもう少しそろえる" },
-  { id: "demo-training-2", challengeId: "yakitori", image: "/images/yakitori-ramen.jpg", ingredients: "しょうゆラーメン、焼き鳥、ねぎ", effort: "焼き鳥の向きをそろえた", impression: "残りものでも満足できた", score: 84, date: "5月19日", review: "焼き鳥の向きがそろって、主役がよく見える一杯だね。味は写真から決めず、あなたの感想を記録したよ。", good: "焼き鳥を見やすく並べたこと", next: "ねぎを細かく切って彩りを整える" },
+  { id: "demo-training-1", challengeId: "sesame", image: "images/negi-yoseru.png", ingredients: "カップラーメン、刻みねぎ、ごま油", effort: "ねぎを片側に寄せた", impression: "いつもの一杯より見た目がまとまった", score: 82, date: "5月12日", review: "ねぎを寄せた構図が見本に近いね。香りの感じ方は、あなたの感想として大切に残そう。", good: "ねぎの位置と器の余白", next: "ねぎの高さをもう少しそろえる" },
+  { id: "demo-training-2", challengeId: "yakitori", image: "images/yakitori-ramen.jpg", ingredients: "しょうゆラーメン、焼き鳥、ねぎ", effort: "焼き鳥の向きをそろえた", impression: "残りものでも満足できた", score: 84, date: "5月19日", review: "焼き鳥の向きがそろって、主役がよく見える一杯だね。味は写真から決めず、あなたの感想を記録したよ。", good: "焼き鳥を見やすく並べたこと", next: "ねぎを細かく切って彩りを整える" },
 ];
 const emptyTrainingDraft: TrainingDraft = { challengeId: "", photo: "", ingredients: "", effort: "", impression: "", hintCount: 0 };
 
@@ -743,7 +743,7 @@ export default function App() {
   };
 
   const useSample = () => {
-    const sample = draft.master === "maki" && draft.choice.includes("焼き鳥") ? "/images/yakitori-ramen.jpg" : draft.master === "hana" && draft.choice.includes("散ら") ? "/images/negi-chirasu.png" : "/images/negi-yoseru.png";
+    const sample = draft.master === "maki" && draft.choice.includes("焼き鳥") ? "images/yakitori-ramen.jpg" : draft.master === "hana" && draft.choice.includes("散ら") ? "images/negi-chirasu.png" : "images/negi-yoseru.png";
     setDraft((d) => ({ ...d, photo: sample, title: d.master === "maki" ? "昨日の焼き鳥しょうゆ" : "ねぎ山しお", flavor: d.master === "maki" ? "醤油" : "塩", category: "カップラーメン部門" }));
   };
 
@@ -856,7 +856,7 @@ export default function App() {
   const score = demoAttempts[0]?.score ?? 0;
   const starter: SupremeCup = {
     ...emptySupremeCup, id: "museum-base", generation: 1, date: "展示用の見本",
-    title: "休日のたまごラーメン", image: "/images/yofukashi-tamago.png",
+    title: "休日のたまごラーメン", image: "images/yofukashi-tamago.png",
     soup: "醤油", noodle: "細麺", ingredients: "卵・ねぎ", chashu: "なし",
     aromaticOil: "なし", finish: "溶き卵をふんわり仕上げる", commitment: "ほっとするやさしい味",
   };
@@ -1027,7 +1027,7 @@ export default function App() {
   </main>;
 
   const Title = () => <main className="cover">
-    <div className="cover-art"><img src="/images/sudachi-ramen.png" alt="" /><span aria-hidden="true"><i/><i/><i/></span></div>
+    <div className="cover-art"><img src="images/sudachi-ramen.png" alt="" /><span aria-hidden="true"><i/><i/><i/></span></div>
     <div><h1>麺花一品</h1><small>めんかいっぴん</small>
       <p><strong>50代から、いつもの一杯を趣味に。</strong><br />師匠に学び、自分好みの一杯を作る。<br />家族とスタンプを交わすところまで、<br />見本の写真で体験できます。</p>
     </div>
@@ -1040,14 +1040,14 @@ export default function App() {
       <h1>一杯ずつ、好きな味へ</h1>
       <p>下のタブか、左右のスワイプで画面を切り替えられます。</p>
       <button className="start-record" ref={node => { tutorialTargets.current[0] = node; }}
-        onClick={() => { setFromAlbum(false); setQuickDraft({ ...emptyQuickRamen, image: "/images/yofukashi-tamago.png" }); setScreen("quickCreate"); }}>
-        <img src="/images/yofukashi-tamago.png" alt="" />
+        onClick={() => { setFromAlbum(false); setQuickDraft({ ...emptyQuickRamen, image: "images/yofukashi-tamago.png" }); setScreen("quickCreate"); }}>
+        <img src="images/yofukashi-tamago.png" alt="" />
         <span>見本の写真に名前をつける <b>→</b></span>
       </button>
       <button className="own-photo" onClick={() => { setFromAlbum(false); setQuickDraft(emptyQuickRamen); setScreen("quickCreate"); }}><Icon name="camera" size={20} />自分の写真で記録する</button>
       <div className="explore">
-        <button ref={node => { tutorialTargets.current[1] = node; }} onClick={() => setScreen("training")}><img src="/images/negi-yoseru.png" alt="" /><span>師匠と修行<small>香りや盛り付けのコツを学ぶ</small></span>›</button>
-        <button ref={node => { tutorialTargets.current[2] = node; }} onClick={() => setScreen("supreme")}><img src={currentSupreme?.image || "/images/sudachi-ramen.png"} alt="" /><span>私の一杯を改良する<small>学んだ工夫を試し、前の味と比べる</small></span>›</button>
+        <button ref={node => { tutorialTargets.current[1] = node; }} onClick={() => setScreen("training")}><img src="images/negi-yoseru.png" alt="" /><span>師匠と修行<small>香りや盛り付けのコツを学ぶ</small></span>›</button>
+        <button ref={node => { tutorialTargets.current[2] = node; }} onClick={() => setScreen("supreme")}><img src={currentSupreme?.image || "images/sudachi-ramen.png"} alt="" /><span>私の一杯を改良する<small>学んだ工夫を試し、前の味と比べる</small></span>›</button>
         <button ref={node => { tutorialTargets.current[3] = node; }} onClick={() => setScreen("family")}><Icon name="family" size={28} /><span>みんなに共有<small>好きな一杯にスタンプを押す</small></span>›</button>
       </div>
     </main>
@@ -1133,7 +1133,7 @@ export default function App() {
     <div className="page-intro"><small>{prototype ? "現在の内容を引き継いでいます" : "今の好みを、好きな言葉で"}</small><h1>{prototype ? "変更したいところだけ試してみる" : "私の一杯を整える"}</h1><p>{inWorkshop ? "写真と材料は入力済みです。例えば細麺を太麺に変えて、下の「この試作品を登録して比べる」を押しましょう。展示の変更は通常の履歴に残りません。" : "選択肢から選んでも、自分で詳しく書いても構いません。空欄があっても保存できます。"}</p></div>
     {supremeForm.image ? <div className="supreme-edit-photo">{viewPhoto(supremeForm.image, "登録するラーメン")}<img src={supremeForm.image} alt="登録するラーメン" /><button onClick={() => supremePhotoInput.current?.click()}>写真を変更</button></div> : <button className="supreme-photo-empty" onClick={() => supremePhotoInput.current?.click()}><Icon name="camera" size={32} /><strong>完成写真を選ぶ</strong></button>}
     <input ref={supremePhotoInput} className="hidden-input" type="file" accept="image/*" onChange={chooseSupremeFile} />
-    <section className="exhibition-photos"><small>展示会用の写真から選ぶ</small><div>{["/images/sudachi-ramen.png", "/images/negi-yoseru.png", "/images/yofukashi-tamago.png"].map((image, index) => <button className={supremeForm.image === image ? "selected" : ""} key={image} onClick={() => setSupremeForm((current) => ({ ...current, image }))}><img src={image} alt={`展示用ラーメン ${index + 1}`} /></button>)}</div></section>
+    <section className="exhibition-photos"><small>展示会用の写真から選ぶ</small><div>{["images/sudachi-ramen.png", "images/negi-yoseru.png", "images/yofukashi-tamago.png"].map((image, index) => <button className={supremeForm.image === image ? "selected" : ""} key={image} onClick={() => setSupremeForm((current) => ({ ...current, image }))}><img src={image} alt={`展示用ラーメン ${index + 1}`} /></button>)}</div></section>
     {SupremeFormFields()}
     {prototype && <label className="field-label">食べた感想・変更した理由 <small>任意</small><textarea value={supremePrototype?.reflection ?? ""} onChange={(event) => setSupremePrototype((current) => current ? { ...current, reflection: event.target.value } : current)} placeholder="例：ごま油の香りがすだちとよく合い、もっと好きな味になった" /></label>}
     <button className="primary-button full-button" disabled={!supremeForm.title.trim() || !supremeForm.image} onClick={prototype ? saveSupremePrototype : saveSupremeProfile}>{prototype ? "この試作品を登録して比べる" : "この内容で保存する"}</button>
@@ -1175,7 +1175,7 @@ export default function App() {
     return <><Header title="私の一杯の目標" /><main className="content goal-screen compact-form"><div className="page-intro"><small>後から何度でも編集できます</small><h1>目指す一杯を具体的に</h1><p>決まっている項目だけで大丈夫。選択肢から気軽に設定できます。</p></div><section className="goal-form-card"><span className="form-number">一</span><div><label className="field-label">作りたいラーメンの名前 <small>任意</small><input value={draft.goal} onChange={(event) => setDraft((current) => ({ ...current, goal: event.target.value }))} placeholder="例：究極の濃厚醤油ラーメン" /></label></div></section><section className="goal-form-card"><span className="form-number">二</span><div><h2>スープの種類 <small>任意</small></h2><div className="form-chips">{soups.map((item) => <button className={draft.targetSoup === item ? "selected" : ""} key={item} onClick={() => setDraft((current) => { const targetSoup = current.targetSoup === item ? "" : item; return { ...current, targetSoup, soup: targetSoup, flavor: flavorFromSoup(targetSoup, current.flavor) }; })}>{item}</button>)}</div></div></section><section className="goal-form-card"><span className="form-number">三</span><div><h2>目指したい味や特徴 <small>複数選択できます</small></h2><div className="form-chips wide">{traits.map((item) => <button className={draft.targetTraits.includes(item) ? "selected" : ""} key={item} onClick={() => toggle("targetTraits", item)}>{item}</button>)}</div>{draft.targetTraits.includes("その他") && <input className="inline-input" value={draft.otherTrait} onChange={(event) => setDraft((current) => ({ ...current, otherTrait: event.target.value }))} placeholder="自由に特徴を書く" />}</div></section><section className="goal-form-card"><span className="form-number">四</span><div><h2>こだわりたいポイント <small>複数選択できます</small></h2><div className="form-chips">{priorities.map((item) => <button className={draft.priorities.includes(item) ? "selected" : ""} key={item} onClick={() => toggle("priorities", item)}>{item}</button>)}</div></div></section><button className="primary-button full-button" onClick={saveGoal}>この目標を保存して試作へ</button><p className="fineprint">未入力の項目は、作りながら後で追加できます。</p></main></>;
   };
 
-  const QuickCreate = () => <><Header title={quickDraft.id ? "一杯の記録を編集" : "一杯を記録する"} /><main className="content quick-create"><div className="page-intro"><small>写真と名前だけで完成</small><h1>{quickDraft.id ? "記録を編集する" : "一杯に名前をつけよう"}</h1><p>選んだ写真は再読み込みで消えます。名前とメモは残ります。</p></div>{quickDraft.image ? <div className="quick-photo"><img src={quickDraft.image} alt="登録するラーメン" /><button onClick={() => setQuickDraft((current) => ({ ...current, image: "" }))}>写真を外す</button></div> : <div className="quick-photo-empty"><Icon name="camera" size={36} /><strong>ラーメンの写真</strong><span>{quickDraft.id ? "写真の再選択は任意です" : "新規登録には写真が必要です"}</span></div>}<input ref={quickCameraInput} className="hidden-input" type="file" accept="image/*" capture="environment" onChange={chooseQuickFile} /><input ref={quickAlbumInput} className="hidden-input" type="file" accept="image/*" onChange={chooseQuickFile} /><div className="quick-photo-actions"><button className="primary-button" onClick={() => quickCameraInput.current?.click()}>写真を撮る</button><button className="outline-button" onClick={() => quickAlbumInput.current?.click()}>アルバムから選ぶ</button></div><button className="sample-button" onClick={() => setQuickDraft((current) => ({ ...current, image: "/images/yofukashi-tamago.png" }))}><Icon name="sparkle" size={17} />展示用の写真で試す</button><label className="field-label">ラーメンの名前 <span className="required-mark">必須</span><input value={quickDraft.title} onChange={(event) => setQuickDraft((current) => ({ ...current, title: event.target.value }))} placeholder="例：夜更かしたまごラーメン" /></label><label className="field-label">説明・メモ <small>任意</small><textarea value={quickDraft.note} onChange={(event) => setQuickDraft((current) => ({ ...current, note: event.target.value }))} placeholder="作ったときのことを、ひとこと" /></label><p className="auto-date">作成日は保存時に自動で記録されます。</p><button className="primary-button full-button" disabled={(!quickDraft.id && !quickDraft.image) || !quickDraft.title.trim()} onClick={saveQuickRamen}>{quickDraft.id ? "変更を保存する" : "自分のアルバムに保存する"}</button></main></>;
+  const QuickCreate = () => <><Header title={quickDraft.id ? "一杯の記録を編集" : "一杯を記録する"} /><main className="content quick-create"><div className="page-intro"><small>写真と名前だけで完成</small><h1>{quickDraft.id ? "記録を編集する" : "一杯に名前をつけよう"}</h1><p>選んだ写真は再読み込みで消えます。名前とメモは残ります。</p></div>{quickDraft.image ? <div className="quick-photo"><img src={quickDraft.image} alt="登録するラーメン" /><button onClick={() => setQuickDraft((current) => ({ ...current, image: "" }))}>写真を外す</button></div> : <div className="quick-photo-empty"><Icon name="camera" size={36} /><strong>ラーメンの写真</strong><span>{quickDraft.id ? "写真の再選択は任意です" : "新規登録には写真が必要です"}</span></div>}<input ref={quickCameraInput} className="hidden-input" type="file" accept="image/*" capture="environment" onChange={chooseQuickFile} /><input ref={quickAlbumInput} className="hidden-input" type="file" accept="image/*" onChange={chooseQuickFile} /><div className="quick-photo-actions"><button className="primary-button" onClick={() => quickCameraInput.current?.click()}>写真を撮る</button><button className="outline-button" onClick={() => quickAlbumInput.current?.click()}>アルバムから選ぶ</button></div><button className="sample-button" onClick={() => setQuickDraft((current) => ({ ...current, image: "images/yofukashi-tamago.png" }))}><Icon name="sparkle" size={17} />展示用の写真で試す</button><label className="field-label">ラーメンの名前 <span className="required-mark">必須</span><input value={quickDraft.title} onChange={(event) => setQuickDraft((current) => ({ ...current, title: event.target.value }))} placeholder="例：夜更かしたまごラーメン" /></label><label className="field-label">説明・メモ <small>任意</small><textarea value={quickDraft.note} onChange={(event) => setQuickDraft((current) => ({ ...current, note: event.target.value }))} placeholder="作ったときのことを、ひとこと" /></label><p className="auto-date">作成日は保存時に自動で記録されます。</p><button className="primary-button full-button" disabled={(!quickDraft.id && !quickDraft.image) || !quickDraft.title.trim()} onClick={saveQuickRamen}>{quickDraft.id ? "変更を保存する" : "自分のアルバムに保存する"}</button></main></>;
 
   const [savedQuickId, setSavedQuickId] = useState("");
   const savedQuick = quickRamens.find(item => item.id === savedQuickId);
@@ -1222,7 +1222,7 @@ export default function App() {
         <button className="outline-button" onClick={() => trainingAlbumInput.current?.click()}>アルバムから選ぶ</button>
         <section className="exhibition-photos">
           <small>展示会用の写真から選ぶ</small>
-          <div>{["/images/sudachi-ramen.png", "/images/negi-yoseru.png", "/images/yakitori-ramen.jpg"].map((image, index) => <button className={trainingDraft.photo === image ? "selected" : ""} key={image} onClick={() => setTrainingDraft((current) => ({ ...current, photo: image }))}><img src={image} alt={`展示用の提出写真 ${index + 1}`} /></button>)}</div>
+          <div>{["images/sudachi-ramen.png", "images/negi-yoseru.png", "images/yakitori-ramen.jpg"].map((image, index) => <button className={trainingDraft.photo === image ? "selected" : ""} key={image} onClick={() => setTrainingDraft((current) => ({ ...current, photo: image }))}><img src={image} alt={`展示用の提出写真 ${index + 1}`} /></button>)}</div>
         </section>
   </>;
 
@@ -1340,7 +1340,7 @@ export default function App() {
       <div className="counter-scene"><div className="counter-title"><small>三人とも、カップラーメン大歓迎</small><h1>小さな食堂の師匠たち</h1></div><div className="master-row"><MasterCard id="hana" /><MasterCard id="gen" /><MasterCard id="maki" /></div><div className="counter-board" /></div>
       {latestSolo?.master === "hana" && draft.master === "hana" && <div className="return-actions"><button className="primary-button" onClick={() => startChoice("hana", opposite)}>試してみる</button><button className="outline-button" onClick={() => setDraft((d) => ({ ...d, master: "gen" }))}>今日は別の師匠へ</button></div>}
       <section className="master-focus"><div className="master-talk"><MasterPortrait id={draft.master} small /><p>「{currentMaster.line}」</p></div>
-        {draft.master === "hana" && <><h2>今日のお昼なら、どっちの盛り方が好き？</h2><div className="sample-pair"><button onClick={() => setDraft((d) => ({ ...d, choice: "今日は、ねぎを全体に散らしてみる" }))} className={draft.choice.includes("散ら") ? "selected" : ""}><img src="/images/negi-chirasu.png" alt="ねぎを全体に散らした塩ラーメン" /><strong>全体に散らす</strong></button><button onClick={() => setDraft((d) => ({ ...d, choice: "今日は、ねぎを片側に寄せてみる" }))} className={draft.choice.includes("寄せ") ? "selected" : ""}><img src="/images/negi-yoseru.png" alt="ねぎを片側に寄せた塩ラーメン" /><strong>片側に寄せる</strong></button></div><button className="primary-button full-button" disabled={!draft.choice} onClick={() => startChoice("hana", draft.choice)}>今日はこっちで作る</button></>}
+        {draft.master === "hana" && <><h2>今日のお昼なら、どっちの盛り方が好き？</h2><div className="sample-pair"><button onClick={() => setDraft((d) => ({ ...d, choice: "今日は、ねぎを全体に散らしてみる" }))} className={draft.choice.includes("散ら") ? "selected" : ""}><img src="images/negi-chirasu.png" alt="ねぎを全体に散らした塩ラーメン" /><strong>全体に散らす</strong></button><button onClick={() => setDraft((d) => ({ ...d, choice: "今日は、ねぎを片側に寄せてみる" }))} className={draft.choice.includes("寄せ") ? "selected" : ""}><img src="images/negi-yoseru.png" alt="ねぎを片側に寄せた塩ラーメン" /><strong>片側に寄せる</strong></button></div><button className="primary-button full-button" disabled={!draft.choice} onClick={() => startChoice("hana", draft.choice)}>今日はこっちで作る</button></>}
         {draft.master === "gen" && <><h2>二つの食べ方を、順番に</h2><div className="taste-steps"><div><span>一</span><i className="plain-bowl" /><strong>ひと口目は<br />そのまま</strong></div><b>→</b><div><span>二</span><i className="herb-bowl" /><strong>途中で<br />薬味を足す</strong></div></div><button className="primary-button full-button" onClick={() => startChoice("gen", masters.gen.challenge)}>この食べ方を試す</button></>}
         {draft.master === "maki" && <><h2>家に、ちょっと残ってるものは？</h2><div className="ingredient-options">{["刻みねぎ", "昨日の焼き鳥", "その他"].map((item) => <button className={draft.choice.startsWith(item) ? "selected" : ""} key={item} onClick={() => setDraft((d) => ({ ...d, choice: `${item}を使ってみる` }))}>{item}</button>)}</div>{draft.choice.startsWith("その他") && <input className="inline-input" value={otherIngredient} onChange={(e) => { setOtherIngredient(e.target.value); setDraft((d) => ({ ...d, choice: `${e.target.value || "家にあるもの"}を使ってみる` })); }} placeholder="使いたいもの" />}<button className="primary-button full-button" disabled={!draft.choice} onClick={() => startChoice("maki", draft.choice)}>この食材で作る</button></>}
       </section>

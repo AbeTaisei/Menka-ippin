@@ -61,3 +61,7 @@ npx tsc --noEmit
 ## 費用と秘密情報について
 
 現状、アプリから有料APIやバックエンドへ接続していません。将来無料サービスを導入する場合も、無料枠や課金条件を事前に確認し、利用者の同意なく有料プランへ変更しないでください。APIキーや管理者用キーをソースコードや公開リポジトリへ記載しないでください。
+
+## 展示用の公開
+
+https://abetaisei.github.io/Menka-ippin/ （GitHub Pages、main の docs）。更新時は npm run build:pages を実行し、生成した docs も変更と一緒にコミットして main に反映します。URL が変わらなければ QR は再利用できます。
