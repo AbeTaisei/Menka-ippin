@@ -930,6 +930,14 @@ export default function App() {
     if (destination) destination[2] === "soloHome" ? openSolo() : setScreen(destination[2]);
   };
 
+  const previewRef = useRef<HTMLDialogElement>(null);
+  const [preview, setPreview] = useState<{src: string; title: string} | null>(null);
+  const rankRef = useRef<HTMLDialogElement>(null);
+  const [requiredRank, setRequiredRank] = useState(1);
+  const viewPhoto = (src: string, title: string) => <button type="button" className="view-photo" aria-label={title + "の写真全体を見る"} aria-haspopup="dialog" onClick={() => {
+    setPreview({src, title});
+    previewRef.current?.showModal();
+  }} />;
   const helpRef = useRef<HTMLDialogElement>(null);
   const guides = [
     ["初級の写真を選びましょう", "お題の写真は師匠の完成見本です。暗いカードはランクが上がると選べます。"],
@@ -1087,10 +1095,10 @@ export default function App() {
     const isShared = familyDishes.some((dish) => dish.sourceId === "supreme-current");
     return <>{!inWorkshop && <Header title="私の一杯" />}<main className="supreme-detail">
       {inWorkshop && <div className="recipe-tip">
-        <strong>{page === 4 ? "至高の一杯を育てよう" : "私の一杯を登録しました（展示体験）"}</strong>
-        <p>{page === 4 ? "ここからは自由に作れます。展示用にたまごラーメンを用意しました。名前や材料を変えて、自分好みの一杯にしてみましょう。" : cup.id === starter.id ? "元の一杯を残しました。変えずに残すのも、自分の好みを知る一歩です。" : "試作品を新しい一杯に選びました。次は家族に見せる一杯を選びます。"}</p>
+        <strong>{page === 4 ? "あなたにとって一番の一杯を作ろう" : "私の一杯を登録しました（展示体験）"}</strong>
+        <p>{page === 4 ? "今回は、たまごラーメンを用意しました。好きな具材を足したり、名前を変えたりして、あなた好みの一杯に仕上げましょう。" : cup.id === starter.id ? "元の一杯を残しました。変えずに残すのも、自分の好みを知る一歩です。" : "試作品を新しい一杯に選びました。次は家族に見せる一杯を選びます。"}</p>
       </div>}
-      <div className="supreme-hero">{cup.image ? <img src={cup.image} alt={cup.title} /> : <span className="no-photo">写真なし</span>}<div><small>第{cup.generation}代・現在の一杯</small><h1>{cup.title}</h1><span>{cup.date}</span></div></div>
+      <div className="supreme-hero">{cup.image && viewPhoto(cup.image, cup.title)}{cup.image ? <img src={cup.image} alt={cup.title} /> : <span className="no-photo">写真なし</span>}<div><small>第{cup.generation}代・現在の一杯</small><h1>{cup.title}</h1><span>{cup.date}</span></div></div>
       <div className="content supreme-paper"><div className="supreme-heading"><span>私</span><div><small>材料を変えて、前のレシピと比べられます</small><strong>今のレシピ</strong></div><span>杯</span></div>
         <dl className="supreme-composition">{supremeRows.map(([field, label]) => <div key={field}><dt>{label}</dt><dd>{cup[field] || "まだ決めていない"}</dd></div>)}</dl>
         {inWorkshop ? <button className="primary-button full-button" onClick={() => page === 4 ? openSupremeEditor(true) : move(8)}>{page === 4 ? "このレシピをもとに試作する" : "第三章　みんなに共有 →"}</button> : <>
@@ -1123,7 +1131,7 @@ export default function App() {
 
   const SupremeEditor = ({ prototype = false }: { prototype?: boolean }) => <>{!inWorkshop && <Header title={prototype ? "新しい一杯を試作" : "私の一杯を編集"} />}<main className="content supreme-editor">
     <div className="page-intro"><small>{prototype ? "現在の内容を引き継いでいます" : "今の好みを、好きな言葉で"}</small><h1>{prototype ? "変更したいところだけ試してみる" : "私の一杯を整える"}</h1><p>{inWorkshop ? "写真と材料は入力済みです。例えば細麺を太麺に変えて、下の「この試作品を登録して比べる」を押しましょう。展示の変更は通常の履歴に残りません。" : "選択肢から選んでも、自分で詳しく書いても構いません。空欄があっても保存できます。"}</p></div>
-    {supremeForm.image ? <div className="supreme-edit-photo"><img src={supremeForm.image} alt="登録するラーメン" /><button onClick={() => supremePhotoInput.current?.click()}>写真を変更</button></div> : <button className="supreme-photo-empty" onClick={() => supremePhotoInput.current?.click()}><Icon name="camera" size={32} /><strong>完成写真を選ぶ</strong></button>}
+    {supremeForm.image ? <div className="supreme-edit-photo">{viewPhoto(supremeForm.image, "登録するラーメン")}<img src={supremeForm.image} alt="登録するラーメン" /><button onClick={() => supremePhotoInput.current?.click()}>写真を変更</button></div> : <button className="supreme-photo-empty" onClick={() => supremePhotoInput.current?.click()}><Icon name="camera" size={32} /><strong>完成写真を選ぶ</strong></button>}
     <input ref={supremePhotoInput} className="hidden-input" type="file" accept="image/*" onChange={chooseSupremeFile} />
     <section className="exhibition-photos"><small>展示会用の写真から選ぶ</small><div>{["/images/sudachi-ramen.png", "/images/negi-yoseru.png", "/images/yofukashi-tamago.png"].map((image, index) => <button className={supremeForm.image === image ? "selected" : ""} key={image} onClick={() => setSupremeForm((current) => ({ ...current, image }))}><img src={image} alt={`展示用ラーメン ${index + 1}`} /></button>)}</div></section>
     {SupremeFormFields()}
@@ -1134,7 +1142,7 @@ export default function App() {
   const SupremeCompare = (baseCup = currentSupreme) => {
     if (!baseCup || !supremePrototype) return null;
     const changes = supremeRows.filter(([field]) => baseCup[field] !== supremePrototype[field]);
-    return <>{!inWorkshop && <Header title="二杯を食べ比べる" />}<main className="content supreme-compare"><div className="page-intro"><small>違いを見ながら、自分の好みで決める</small><h1>今回の一杯は、これまでの一杯よりもあなたの好みに近づきましたか？</h1></div><div className="supreme-compare-photos"><figure>{baseCup.image ? <img src={baseCup.image} alt={baseCup.title} /> : <span className="no-photo">写真なし</span>}<figcaption><small>現在の私の一杯</small><strong>{baseCup.title}</strong></figcaption></figure><figure>{supremePrototype.image ? <img src={supremePrototype.image} alt={supremePrototype.title} /> : <span className="no-photo">写真なし</span>}<figcaption><small>今回の試作品</small><strong>{supremePrototype.title}</strong></figcaption></figure></div><section className="change-list"><h2>変更したところ</h2>{changes.length ? changes.map(([field, label]) => <div key={field}><span>{label}</span><p><del>{baseCup[field] || "なし"}</del><b>→</b><strong>{supremePrototype[field] || "なし"}</strong></p></div>) : <p>構成はそのまま。写真や食べた印象を比べて決められます。</p>}</section>{supremePrototype.reflection && <blockquote className="prototype-reflection">「{supremePrototype.reflection}」</blockquote>}<div className="comparison-actions"><button className="primary-button" onClick={promoteSupremePrototype}>{inWorkshop ? "試作品を私の一杯に登録する" : "新しい私の一杯にする"}</button><button className="outline-button" onClick={() => { setSupremeForm(supremePrototype); if (inWorkshop) move(5); else setScreen("supremePrototype"); }}>もう少し改良してみる</button><button className="outline-button" onClick={() => { if (inWorkshop) { setChosenCup(starter); move(7); } else setScreen("supreme"); }}>{inWorkshop ? "元の一杯を登録する" : "今までの私の一杯を残す"}</button></div><p className="fineprint">{inWorkshop ? "選んだ一杯を次の共有体験に使います。通常の履歴には残りません。" : "どの選択でも、今回の試作記録は歴史に残ります。"}</p></main></>;
+    return <>{!inWorkshop && <Header title="二杯を食べ比べる" />}<main className="content supreme-compare"><div className="page-intro"><small>違いを見ながら、自分の好みで決める</small><h1>今回の一杯は、これまでの一杯よりもあなたの好みに近づきましたか？</h1></div><div className="supreme-compare-photos"><figure className="photo-figure">{baseCup.image && viewPhoto(baseCup.image, baseCup.title)}{baseCup.image ? <img src={baseCup.image} alt={baseCup.title} /> : <span className="no-photo">写真なし</span>}<figcaption><small>現在の私の一杯</small><strong>{baseCup.title}</strong></figcaption></figure><figure className="photo-figure">{supremePrototype.image && viewPhoto(supremePrototype.image, supremePrototype.title)}{supremePrototype.image ? <img src={supremePrototype.image} alt={supremePrototype.title} /> : <span className="no-photo">写真なし</span>}<figcaption><small>今回の試作品</small><strong>{supremePrototype.title}</strong></figcaption></figure></div><section className="change-list"><h2>変更したところ</h2>{changes.length ? changes.map(([field, label]) => <div key={field}><span>{label}</span><p><del>{baseCup[field] || "なし"}</del><b>→</b><strong>{supremePrototype[field] || "なし"}</strong></p></div>) : <p>構成はそのまま。写真や食べた印象を比べて決められます。</p>}</section>{supremePrototype.reflection && <blockquote className="prototype-reflection">「{supremePrototype.reflection}」</blockquote>}<div className="comparison-actions"><button className="primary-button" onClick={promoteSupremePrototype}>{inWorkshop ? "試作品を私の一杯に登録する" : "新しい私の一杯にする"}</button><button className="outline-button" onClick={() => { setSupremeForm(supremePrototype); if (inWorkshop) move(5); else setScreen("supremePrototype"); }}>もう少し改良してみる</button><button className="outline-button" onClick={() => { if (inWorkshop) { setChosenCup(starter); move(7); } else setScreen("supreme"); }}>{inWorkshop ? "元の一杯を登録する" : "今までの私の一杯を残す"}</button></div><p className="fineprint">{inWorkshop ? "選んだ一杯を次の共有体験に使います。通常の履歴には残りません。" : "どの選択でも、今回の試作記録は歴史に残ります。"}</p></main></>;
   };
 
   const SupremeHistory = () => <><Header title="歴代の私の一杯" /><main className="content supreme-history">
@@ -1197,10 +1205,14 @@ export default function App() {
 
   const TrainingHome = () => {
     const isUnlocked = (difficulty: Difficulty) => difficulty === "初級" || (difficulty === "中級" && rankIndex >= 1) || (difficulty === "上級" && rankIndex >= 2);
-    return <>{!inLesson && <Header title="師匠との修行" />}<main className="content training-home"><section className="training-rank-card"><div><button className="rank-help" onClick={() => helpRef.current?.showModal()}>ランクの仕組み ›</button><small>現在の修行ランク</small><strong>{ranks[rankIndex]}</strong><span>{trainingAttempts.length}杯を再現しました</span></div><div className="rank-seal">{rankIndex + 1}</div><div className="rank-progress"><div><i style={{ width: `${rankProgress}%` }} /></div><span>{rankIndex >= 4 ? "達人として腕を磨いています" : `次の「${ranks[rankIndex + 1]}」まであと${nextRankAt - trainingAttempts.length}回`}</span></div></section><div className="page-intro"><small>見本をよく見て、自分の手で</small><h1>どの一杯を再現する？</h1><p>ヒントを見ても減点はありません。写真から作りたい一杯を選びましょう。</p></div><p className="scoring-note">点数は入力内容から算出する参考値で、写真や調理内容は分析しません。展示用のサンプル点数も含まれます。</p>{(["初級", "中級", "上級"] as Difficulty[]).map((difficulty) => <section className="training-level" key={difficulty}><div className="training-level-heading"><div><span>{difficulty}</span><strong>{difficulty === "初級" ? "手軽なアレンジ" : difficulty === "中級" ? "組み合わせを学ぶ" : "仕込みと盛り付け"}</strong></div>{!isUnlocked(difficulty) && <small>{difficulty === "中級" ? "見習い" : "一人前"}で解放</small>}</div><div className={!isUnlocked(difficulty) ? "challenge-grid locked" : "challenge-grid"}>{trainingChallenges.filter((item) => item.difficulty === difficulty).map((challenge) => { const attempts = trainingAttempts.filter((item) => item.challengeId === challenge.id); const best = attempts.length ? Math.max(...attempts.map((item) => item.score)) : null; return <button key={challenge.id} disabled={!isUnlocked(difficulty)} onClick={() => startTraining(challenge)}><div className="challenge-image"><img src={challenge.image} alt={`${challenge.title}の完成見本`} />{!isUnlocked(difficulty) && <span>まだ準備中</span>}{best && <b>最高参考点 {best}点</b>}</div><div className="challenge-copy"><small>{masters[challenge.master].name} ・ {challenge.difficulty}</small><h2>{challenge.title}</h2><p>{challenge.ingredients.join("・")}</p></div></button>; })}</div></section>)}{!inLesson && <button className="outline-button" onClick={() => setScreen("trainingRecords")}>これまでの修行記録を見る</button>}</main></>;
+    return <>{!inLesson && <Header title="師匠との修行" />}<main className="content training-home"><section className="training-rank-card"><div><button className="rank-help" onClick={() => helpRef.current?.showModal()}>ランクの仕組み ›</button><small>現在の修行ランク</small><strong>{ranks[rankIndex]}</strong><span>{trainingAttempts.length}杯を再現しました</span></div><div className="rank-seal">{rankIndex + 1}</div><div className="rank-progress"><div><i style={{ width: `${rankProgress}%` }} /></div><span>{rankIndex >= 4 ? "達人として腕を磨いています" : `次の「${ranks[rankIndex + 1]}」まであと${nextRankAt - trainingAttempts.length}回`}</span></div></section><div className="page-intro"><small>見本をよく見て、自分の手で</small><h1>どの一杯を再現する？</h1><p>ヒントを見ても減点はありません。写真から作りたい一杯を選びましょう。</p></div><p className="scoring-note">点数は入力内容から算出する参考値で、写真や調理内容は分析しません。展示用のサンプル点数も含まれます。</p>{(["初級", "中級", "上級"] as Difficulty[]).map((difficulty) => <section className="training-level" key={difficulty}><div className="training-level-heading"><div><span>{difficulty}</span><strong>{difficulty === "初級" ? "手軽なアレンジ" : difficulty === "中級" ? "組み合わせを学ぶ" : "仕込みと盛り付け"}</strong></div>{!isUnlocked(difficulty) && <small>{difficulty === "中級" ? "見習い" : "一人前"}で解放</small>}</div><div className={!isUnlocked(difficulty) ? "challenge-grid locked" : "challenge-grid"}>{trainingChallenges.filter((item) => item.difficulty === difficulty).map((challenge) => { const attempts = trainingAttempts.filter((item) => item.challengeId === challenge.id); const best = attempts.length ? Math.max(...attempts.map((item) => item.score)) : null; return <button key={challenge.id} aria-haspopup={!isUnlocked(difficulty) ? "dialog" : undefined} onClick={() => {
+          if (isUnlocked(difficulty)) return startTraining(challenge);
+          setRequiredRank(difficulty === "中級" ? 1 : 2);
+          rankRef.current?.showModal();
+        }}><div className="challenge-image"><img src={challenge.image} alt={`${challenge.title}の完成見本`} />{!isUnlocked(difficulty) && <span>ランクを上げて挑戦</span>}{best && <b>最高参考点 {best}点</b>}</div><div className="challenge-copy"><small>{masters[challenge.master].name} ・ {challenge.difficulty}</small><h2>{challenge.title}</h2><p>{challenge.ingredients.join("・")}</p></div></button>; })}</div></section>)}{!inLesson && <button className="outline-button" onClick={() => setScreen("trainingRecords")}>これまでの修行記録を見る</button>}</main></>;
   };
 
-  const TrainingDetail = () => <>{!inLesson && <Header title="修行のお題" />}<main className="training-detail"><div className="training-hero"><img src={selectedTraining.image} alt={`${selectedTraining.title}の完成見本`} /><span>完成見本</span><div><small>{selectedTraining.difficulty} ・ {masters[selectedTraining.master].name}</small><h1>{selectedTraining.title}</h1></div></div><div className="content training-detail-body"><section className="master-speech"><MasterPortrait id={selectedTraining.master} small /><div><small>{masters[selectedTraining.master].specialty}</small><p>「{selectedTraining.message}」</p></div></section><section className="training-focus"><small>見本で注目するところ</small><strong>{selectedTraining.focus}</strong><div>{selectedTraining.ingredients.map((item) => <span key={item}>{item}</span>)}</div></section>{trainingDraft.hintCount > 0 && <section className="hint-stack"><h2>師匠からのヒント</h2>{selectedTraining.hints.slice(0, trainingDraft.hintCount).map((hint, index) => <div key={hint}><span>{index + 1}</span><p>{hint}</p></div>)}<small>ヒントを聞いても減点はありません。</small></section>}<button className="outline-button hint-button" disabled={trainingDraft.hintCount >= selectedTraining.hints.length} onClick={() => setTrainingDraft((current) => ({ ...current, hintCount: Math.min(selectedTraining.hints.length, current.hintCount + 1) }))}><Icon name="sparkle" />{trainingDraft.hintCount ? "もう一つヒントを聞く" : "師匠にヒントを聞く"}</button><button className="primary-button full-button" onClick={() => inLesson ? move(2) : setScreen("trainingSubmit")}>{inLesson ? "用意された一杯で提出に進む →" : "この一杯を作ってみる"}</button></div></main></>;
+  const TrainingDetail = () => <>{!inLesson && <Header title="修行のお題" />}<main className="training-detail"><div className="training-hero">{viewPhoto(selectedTraining.image, selectedTraining.title)}<img src={selectedTraining.image} alt={`${selectedTraining.title}の完成見本`} /><span>完成見本</span><div><small>{selectedTraining.difficulty} ・ {masters[selectedTraining.master].name}</small><h1>{selectedTraining.title}</h1></div></div><div className="content training-detail-body"><section className="master-speech"><MasterPortrait id={selectedTraining.master} small /><div><small>{masters[selectedTraining.master].specialty}</small><p>「{selectedTraining.message}」</p></div></section><section className="training-focus"><small>見本で注目するところ</small><strong>{selectedTraining.focus}</strong><div>{selectedTraining.ingredients.map((item) => <span key={item}>{item}</span>)}</div></section>{trainingDraft.hintCount > 0 && <section className="hint-stack"><h2>師匠からのヒント</h2>{selectedTraining.hints.slice(0, trainingDraft.hintCount).map((hint, index) => <div key={hint}><span>{index + 1}</span><p>{hint}</p></div>)}<small>ヒントを聞いても減点はありません。</small></section>}<button className="outline-button hint-button" disabled={trainingDraft.hintCount >= selectedTraining.hints.length} onClick={() => setTrainingDraft((current) => ({ ...current, hintCount: Math.min(selectedTraining.hints.length, current.hintCount + 1) }))}><Icon name="sparkle" />{trainingDraft.hintCount ? "もう一つヒントを聞く" : "師匠にヒントを聞く"}</button><button className="primary-button full-button" onClick={() => inLesson ? move(2) : setScreen("trainingSubmit")}>{inLesson ? "用意された一杯で提出に進む →" : "この一杯を作ってみる"}</button></div></main></>;
 
   const trainingPhotoOptions = () => <>
         <button className="primary-button photo-main" onClick={() => trainingCameraInput.current?.click()}>
@@ -1224,7 +1236,7 @@ export default function App() {
           <p>写真は記録用です。食材名と工夫の入力から、簡易な参考点を計算します。</p>
         </div>
         <div className="submission-compare">
-          <figure><img src={selectedTraining.image} alt="師匠の完成見本" /><figcaption>師匠の見本</figcaption></figure>
+          <figure className="photo-figure">{viewPhoto(selectedTraining.image, "師匠の完成見本")}<img src={selectedTraining.image} alt="師匠の完成見本" /><figcaption>師匠の見本</figcaption></figure>
           <figure className={!trainingDraft.photo ? "empty" : ""}>
             {trainingDraft.photo ? <img src={trainingDraft.photo} alt="自分が作ったラーメン" /> : <Icon name="camera" size={30} />}
             <figcaption>{inLesson ? "提出する一杯" : "自分の一杯"}</figcaption>
@@ -1253,8 +1265,8 @@ export default function App() {
         <main className="content training-result">
           {rankedUp && <section className="rank-up-banner"><span>昇</span><div><small>修行を続けた成果です</small><strong>「{ranks[rankIndex]}」に昇格！</strong><p>{rankIndex === 1 ? "中級のお題が解放されました。" : "新しいお題に挑戦できます。"}</p></div></section>}
           <div className="result-photos">
-            <figure><img src={selectedTraining.image} alt="完成見本" /><figcaption>見本</figcaption></figure>
-            <figure><img src={latestTrainingAttempt.image} alt="提出したラーメン" /><figcaption>今回の一杯</figcaption></figure>
+            <figure className="photo-figure">{viewPhoto(selectedTraining.image, "完成見本")}<img src={selectedTraining.image} alt="完成見本" /><figcaption>見本</figcaption></figure>
+            <figure className="photo-figure">{viewPhoto(latestTrainingAttempt.image, "提出したラーメン")}<img src={latestTrainingAttempt.image} alt="提出したラーメン" /><figcaption>今回の一杯</figcaption></figure>
           </div>
           <section className="result-score">
             <small>入力内容から算出した参考点</small>
@@ -1393,7 +1405,7 @@ export default function App() {
     }}>{dish.image ? <img src={dish.image} alt={dish.title} /> : <span className="no-photo">写真なし</span>}<div className="family-feed-copy"><div className="family-post-meta"><span>{mine ? "あなたの投稿" : personName(dish.maker) + "さんの投稿"}</span><time>{dish.registeredAt || dish.date}</time>{dish.kind === "signature" && <b>お気に入り</b>}</div><h2>{dish.title}</h2>{dish.note && <p>「{dish.note}」</p>}<div className="family-feed-reactions"><span className="family-feed-reaction-summary">{reactions.length ? reactions.map(([label, people]) => <i key={label}>{label} {people.length}</i>) : mine ? "あなたの一杯" : "感想を伝えよう"}</span><b>{mine ? (chapter ? "共有済み" : "詳細を見る ›") : "スタンプを押す ›"}</b></div></div></button>; })}</div>
   </main></>;
 
-  const FamilyDetail = (selectedFamily = familyDishes.find(dish => dish.id === selectedId)) => selectedFamily ? <>{!chapter && <Header title="投稿の詳細" family />}<main className="family-detail-simple"><div className="family-detail-photo">{selectedFamily.image ? <img src={selectedFamily.image} alt={selectedFamily.title} /> : <span className="no-photo">写真なし</span>}</div><div className="content family-detail-body"><div className="family-detail-author"><div className="family-avatar">{personName(selectedFamily.maker).charAt(0)}</div><div><strong>{personName(selectedFamily.maker)}</strong><span>{selectedFamily.registeredAt || selectedFamily.date}{selectedFamily.location ? ` ・ ${selectedFamily.location}` : ""}</span></div>{selectedFamily.kind === "signature" && <b>お気に入り</b>}</div><h1>{selectedFamily.title}</h1>{selectedFamily.maker !== person ? StampTray(selectedFamily) : <p>あなたの投稿です。家族の投稿を開くとスタンプを送れます。</p>}
+  const FamilyDetail = (selectedFamily = familyDishes.find(dish => dish.id === selectedId)) => selectedFamily ? <>{!chapter && <Header title="投稿の詳細" family />}<main className="family-detail-simple"><div className="family-detail-photo">{selectedFamily.image && viewPhoto(selectedFamily.image, selectedFamily.title)}{selectedFamily.image ? <img src={selectedFamily.image} alt={selectedFamily.title} /> : <span className="no-photo">写真なし</span>}</div><div className="content family-detail-body"><div className="family-detail-author"><div className="family-avatar">{personName(selectedFamily.maker).charAt(0)}</div><div><strong>{personName(selectedFamily.maker)}</strong><span>{selectedFamily.registeredAt || selectedFamily.date}{selectedFamily.location ? ` ・ ${selectedFamily.location}` : ""}</span></div>{selectedFamily.kind === "signature" && <b>お気に入り</b>}</div><h1>{selectedFamily.title}</h1>{selectedFamily.maker !== person ? StampTray(selectedFamily) : <p>あなたの投稿です。家族の投稿を開くとスタンプを送れます。</p>}
       {chapter ? <>
         <button className="primary-button full-button" disabled={!marks.length} onClick={() => move(11)}>まとめへ進む →</button>
         <button className="outline-button family-back-button" onClick={() => move(9)}>みんなの投稿に戻る</button>
@@ -1413,6 +1425,12 @@ export default function App() {
   };
 
   const [opening, setOpening] = useState(false);
+  // 背景タブなどでアニメーション終了イベントが届かなくても操作を戻す。
+  useEffect(() => {
+    if (!opening) return;
+    const timer = window.setTimeout(() => { setCue(""); setOpening(false); }, 750);
+    return () => window.clearTimeout(timer);
+  }, [opening]);
   const curtain = cue && chapter && (
     <button type="button" className={opening ? "chapter-cue opening" : "chapter-cue"} autoFocus onClick={() => {
       if (opening) return;
@@ -1433,7 +1451,21 @@ export default function App() {
     </button>
   );
 
-  return <div className="app-shell">{curtain}<div inert={!!cue} className="phone" ref={phoneRef} data-tabs={tabIndex >= 0 ? "true" : undefined} onTouchStart={startSwipe} onTouchMove={trackSwipe} onTouchEnd={trackSwipe} onTouchCancel={() => { swipe.current = null; }}>
+  return <div className="app-shell">{curtain}
+    <dialog className="dish-preview" ref={previewRef} aria-label="ラーメンの写真" onClose={() => setPreview(null)} onClick={e => e.currentTarget.close()}>
+      {preview && <img src={preview.src} alt={preview.title} />}
+      <button type="button">閉じる ×</button>
+    </dialog>
+    <dialog className="rank-notice" ref={rankRef} aria-labelledby="rank-title" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+      <section>
+        <h2 id="rank-title">修行ランクを上げよう</h2>
+        <p>{requiredRank === 1 ? "中級" : "上級"}のお題は「{ranks[requiredRank]}」になると挑戦できます。</p>
+        <p>今は「{ranks[rankIndex]}」です。今のランクで選べるお題にあと<strong>{requiredRank * 3 - trainingAttempts.length}回</strong>取り組み、一杯ずつ提出しましょう。</p>
+        {inLesson && <p>展示体験のランクは通常モードには引き継がれません。</p>}
+        <button className="primary-button full-button" onClick={() => rankRef.current?.close()}>お題に戻る</button>
+      </section>
+    </dialog>
+    <div inert={!!cue} className="phone" ref={phoneRef} data-tabs={tabIndex >= 0 ? "true" : undefined} onTouchStart={startSwipe} onTouchMove={trackSwipe} onTouchEnd={trackSwipe} onTouchCancel={() => { swipe.current = null; }}>
 
     {screen === "overview" && Overview()}{chapter && Exhibit(chapter)}{screen === "title" && Title()}{screen === "soloHome" && SoloHome()}{screen === "supreme" && SupremeScreen()}{screen === "supremeEdit" && SupremeEditor({ prototype: false })}{screen === "supremePrototype" && SupremeEditor({ prototype: true })}{screen === "supremeCompare" && SupremeCompare()}{screen === "supremeHistory" && SupremeHistory()}{screen === "goal" && GoalScreen()}{screen === "workshop" && WorkshopScreen()}{screen === "masters" && MastersScreen()}{screen === "task" && TaskScreen()}{screen === "register" && RegisterScreen()}{screen === "complete" && CompleteScreen()}{screen === "review" && ReviewScreen()}{screen === "records" && RecordsScreen()}{screen === "compare" && CompareScreen()}{screen === "quickCreate" && QuickCreate()}{screen === "quickAlbum" && QuickAlbum()}{screen === "training" && TrainingHome()}{screen === "trainingDetail" && TrainingDetail()}{screen === "trainingSubmit" && TrainingSubmit()}{screen === "trainingResult" && TrainingResult()}{screen === "trainingRecords" && TrainingRecords()}{screen === "family" && FamilyHome()}{screen === "familyDetail" && FamilyDetail()}{screen === "group" && GroupScreen()}
     {!chapter && screen !== "title" && screen !== "overview" && <nav className="mode-dock" aria-label="メインメニュー">
