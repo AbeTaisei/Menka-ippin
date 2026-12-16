@@ -65,3 +65,7 @@ npx tsc --noEmit
 ## 展示用の公開
 
 https://abetaisei.github.io/Menka-ippin/ （GitHub Pages、main の docs）。更新時は npm run build:pages を実行し、生成した docs も変更と一緒にコミットして main に反映します。URL が変わらなければ QR は再利用できます。
+
+[展示・印刷用QRコード（SVG）](./menka-pages-qr.svg)
+
+![麺花一品の公開ページを開くQRコード](./menka-pages-qr.svg)
