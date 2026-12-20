@@ -1,0 +1,53 @@
+.photo-lesson { display:grid; gap:clamp(10px,1.55dvh,16px); }
+.photo-brief { display:flex; align-items:center; gap:12px; }
+.photo-brief .master-art.small { width:58px; height:58px; flex-shrink:0; }
+.photo-brief small, .photo-heading small { color:var(--wine); font-size:13px; font-weight:700; }
+.phone .photo-result .photo-heading h1 { font-size:clamp(17px,5vw,20px); }
+.phone .photo-brief h1 { font-size:clamp(19px,5.3vw,23px); margin-top:2px; }
+.photo-frame { position:relative; overflow:hidden; isolation:isolate; border-radius:17px; background:#36251a; }
+.photo-frame img { width:100%; height:clamp(160px,30dvh,310px); object-fit:cover; }
+.photo-frame[data-personal=true] img, .lesson-pair .personal-photo img { object-fit:contain; background:#30231d; }
+.photo-area { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; filter:drop-shadow(0 1px 2px #281207); }
+.photo-frame figcaption { position:absolute; top:12px; left:12px; padding:4px 12px; border-radius:20px; color:#fff; background:#302010d9; font-size:13px; font-weight:600; }
+.photo-frame[data-selected=true] figcaption { background:var(--wine); }
+.photo-frame p { position:absolute; bottom:0; inset-inline:0; background:linear-gradient(transparent,#180b00d6); padding:40px 14px 12px; }
+.phone .photo-frame p { color:white; font-weight:600; font-size:15px; }
+.photo-inputs { display:grid; grid-template-columns:1fr 1.15fr; gap:9px; }
+.phone .photo-inputs button, .phone .photo-lesson .full-button { display:flex; align-items:center; justify-content:center; gap:7px; min-height:48px; margin:0; font-size:16px; padding-inline:4px; width:100%; }
+.photo-inputs svg { flex-shrink:0; }
+.phone .photo-note { color:#66513e; font-size:13px; line-height:1.55; }
+.photo-example { display:flex; gap:12px; align-items:center; padding:9px; text-align:left; color:var(--wine); border:1px solid #d8b779; border-radius:14px; background:#fbf0d9; }
+.photo-example img { width:68px; height:62px; border-radius:9px; object-fit:cover; }
+.photo-example span:first-of-type { flex:1; }
+.photo-example small,.photo-example strong { display:block; }
+.photo-example small { color:#715339; font-size:13px; font-weight:500; }
+.photo-example strong { font-size:16px; margin-top:3px; font-weight:700; }
+.photo-example > span:last-child { padding-right:5px; font-size:22px; }
+.photo-alternate { min-height:42px; color:var(--wine); font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.phone .photo-error { padding:10px; color:#812418; background:#fff0dc; border-radius:10px; }
+.phone .photo-reminder { color:#563d26; font-size:14px; background:#f8ecd7; padding:8px 11px; border-radius:10px; }
+.photo-heading { display:flex; gap:5px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.photo-heading small { border:1px solid #ddc5a3; border-radius:6px; padding:3px 7px; background:#fff4dc; }
+.photo-summary { display:grid; grid-template-columns:1.2fr 1fr; gap:8px; align-items:center; border-radius:15px; background:#fbefd9; border:1px solid #e4cfa9; overflow:hidden; }
+.photo-summary img { width:100%; height:clamp(124px,20dvh,188px); object-fit:cover; }
+.photo-summary figcaption { display:grid; justify-items:center; font-size:14px; color:#6c452c; font-weight:600; }
+.photo-summary strong { font-size:clamp(50px,14vw,66px); font-weight:700; line-height:1.15; color:var(--wine); }
+.photo-summary b { font-size:19px; }
+.photo-summary .point-meter { margin-top:10px; width:68%; }
+.phone .photo-result .lesson-again button { flex:1; }
+.phone .photo-result .lesson-coach strong { display:block; margin-bottom:3px; }
+.phone .photo-result .scoring-reasons { margin:0; }
+@media(max-height:720px), (max-width:360px) {
+  .phone .guided:has(.photo-lesson,.photo-result) { gap:5px; }
+  .photo-lesson { gap:8px; }
+  .photo-frame img { height:clamp(126px,25dvh,180px); }
+  .photo-brief .master-art.small { width:48px; height:48px; }
+  .photo-example img { width:54px; height:50px; }
+  .photo-example { padding:6px; gap:8px; }
+  .phone .photo-inputs button { font-size:15px; gap:4px; min-height:45px; }
+  .phone .photo-example strong { font-size:15px; }
+  .phone .photo-reminder { padding:5px 8px; font-size:13px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .photo-frame[data-selected=true] img, .photo-summary strong { animation:reveal .24s ease-out; }
+}

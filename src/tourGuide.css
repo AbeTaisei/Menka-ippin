@@ -1,0 +1,193 @@
+/* タイトルから展示に入る前の紹介 */
+.phone:has(.app-purpose) { padding:0; background:#fffbf3; }
+.app-purpose {
+  display:grid; grid-template-columns:minmax(0,1fr); align-content:center; text-align:center;
+  gap:clamp(20px,3.8dvh,38px); min-height:calc(100dvh - var(--frame));
+  padding:22px clamp(16px,6vw,26px) max(8px,env(safe-area-inset-bottom));
+}
+.purpose-copy small {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  font-size:14px; color:var(--wine); letter-spacing:.15em; font-weight:700;
+}
+.purpose-copy small::before,.purpose-copy small::after { content:""; height:1px; width:34px; background:var(--gold); }
+.purpose-copy h1 {
+  font:700 clamp(26px,7.6vw,34px)/1.42 "Kaisei Decol",serif; margin:10px 0 0; letter-spacing:.06em;
+}
+.purpose-story { position:relative; padding:18px 10px; margin:0; }
+.purpose-story img {
+  width:100%; height:clamp(158px,30dvh,272px); object-fit:cover; border-radius:18px;
+  box-shadow:0 8px 18px #482b1824;
+}
+.purpose-story span {
+  position:absolute; padding:10px 15px; font-size:15px; line-height:1.5; font-weight:600;
+  box-shadow:0 4px 12px #45231124;
+}
+.purpose-story span:first-child { right:0; top:0; border-radius:17px 17px 4px; color:white; background:var(--wine); }
+.purpose-story span:last-child { left:0; bottom:0; border-radius:4px 17px 17px; color:#482d19; background:#ffebbc; }
+.app-purpose p { margin:0; font-size:clamp(14px,4vw,16px); line-height:1.85; color:#594231; text-wrap:balance; }
+.app-purpose p strong { display:block; margin-bottom:5px; color:var(--ink); }
+.app-purpose .tour-actions .primary-button { min-height:51px; }
+@media(max-height:680px) {
+  .app-purpose { gap:16px; padding-block:12px max(6px,env(safe-area-inset-bottom)); }
+  .purpose-copy h1 { margin-top:5px; font-size:25px; line-height:1.3; }
+  .purpose-story img { height:clamp(118px,26dvh,172px); }
+  .purpose-story span { padding:7px 12px; font-size:14px; }
+  .app-purpose p { line-height:1.58; }
+  .app-purpose .tour-actions .museum-end { margin:0; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .purpose-story span { animation:tip-in .24s ease-out .14s backwards; }
+  .purpose-story span:last-child { animation-delay:.42s; }
+}
+
+/* 各章で共通の進み具合と、自由に切り替えられる操作案内 */
+.tour-toolbar, .tour-steps, .tour-steps > span, .tour-switch { display:flex; align-items:center; }
+.tour-toolbar {
+  gap:8px; background:#f6ecdb; border-radius:12px;
+  min-height:44px; padding-left:10px; font-size:13px; font-weight:700;
+}
+.tour-toolbar > :first-child { margin-right:auto; }
+.tour-steps { gap:6px; font-size:13px; font-weight:700; color:#776857; }
+.tour-steps > span { gap:2px; white-space:nowrap; }
+.tour-steps > span + span::before { content:"›"; margin-right:4px; font-weight:400; color:#a8967b; }
+.tour-steps [aria-current=step] { color:var(--wine); text-decoration:underline 2px; text-underline-offset:5px; }
+.tour-steps [data-done=true] { color:#426247; }
+.tour-steps i { font-size:12px; font-style:normal; }
+.chapter-cue .tour-steps { font-size:16px; color:#ffefcf; gap:11px; margin-bottom:20px; }
+.chapter-cue .tour-steps > span + span::before { color:#ffda97; margin-right:9px; }
+.chapter-cue .tour-steps [aria-current=step] { color:#ffda97; }
+.chapter-cue .cue-story { font-size:16px; margin:0; }
+.tour-switch { min-height:44px; justify-content:center; color:var(--wine); font-size:16px; gap:9px; font-weight:700; }
+.tour-switch span {
+  display:flex; align-items:center; padding:3px; width:39px; height:24px;
+  background:#887867; border-radius:20px;
+}
+.tour-switch span::before { content:""; border-radius:50%; width:18px; height:18px; background:#fff; box-shadow:0 1px 3px #48221840; }
+.tour-switch[aria-checked=true] span { justify-content:flex-end; background:var(--wine); }
+.tour-switch.compact { gap:4px; font-size:13px; }
+.tour-switch.compact span { width:31px; height:19px; }
+.tour-switch.compact span::before { width:13px; height:13px; }
+.tour-switch.compact svg { display:none; }
+.phone .tour-toolbar .context-help { padding-inline:4px 9px; }
+.tour-overview .tour-note { display:grid; justify-items:center; padding:3px 8px 9px; }
+.tour-note .tour-switch { width:100%; }
+.phone .tour-note p { font-size:13px; }
+
+/* ふきだしはボタンの上に場所を確保。タップ先と重ならない。 */
+.action-tip {
+  display:flex; justify-content:center; align-items:center; min-width:0; position:relative;
+  color:#522c12; padding-bottom:1px; isolation:isolate;
+}
+.action-tip > span {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  gap:6px; min-height:33px; padding:4px 14px 4px 10px;
+  background:#ffdf91; font-size:14px; line-height:1.45; font-weight:700;
+  border-radius:11px; text-align:left; box-shadow:0 2px 4px #a7751621; text-wrap:balance;
+}
+.action-tip > span::after {
+  content:""; position:absolute; width:12px; height:12px; left:calc(50% - 6px);
+  bottom:-5px; background:inherit; transform:rotate(45deg); border-radius:2px; z-index:-1;
+}
+.action-tip > span svg { width:21px; height:21px; color:#6c3212; flex-shrink:0; }
+.phone .action-tip + button:enabled:not(:focus-visible),
+.action-tip + .family-feed > button:first-child:not(:focus-visible),
+.action-tip + .tour-bowls button:not(:focus-visible),
+.action-tip + .chat-suggestions button:enabled:not(:focus-visible),
+.action-tip ~ form .chat-send:enabled:not(:focus-visible),
+.recipe-choices button[data-example=true]:not(:focus-visible) {
+  outline:2px solid #db932a; outline-offset:2px;
+}
+.training-home > .action-tip { margin:6px 0 8px; }
+.training-home .action-tip + .level-picker { margin-top:9px; }
+.bowl-builder .action-tip + :is(.soup-label,.prep-label) { display:none; }
+.tray-panel .action-tip { margin-bottom:3px; }
+.lesson-finish .action-tip { margin-bottom:12px; }
+.tour-original { display:grid; gap:10px; }
+.tour-original img { width:100%; height:clamp(116px,22dvh,190px); object-fit:cover; border-radius:14px; }
+.photo-lesson .action-tip { margin-top:3px; }
+.phone .guided .supreme-paper > .full-button { position:static; margin:0; box-shadow:0 3px #5d1421; }
+.guided .supreme-paper > .action-tip { margin-block:5px 12px; }
+.tour-ingredients summary { padding:11px 0; min-height:43px; color:var(--wine); font-size:14px; font-weight:700; cursor:pointer; }
+.phone .tour-ingredients .supreme-composition { margin-bottom:10px; }
+.recipe-controls .action-tip { margin:8px 0 10px; }
+.supreme-editor > .action-tip { margin-bottom:4px; }
+.guided .recipe-entry { display:flex; align-items:center; gap:8px; }
+.guided .recipe-entry input { min-width:0; flex:1; }
+.guided .recipe-entry .action-tip { flex:0 0 auto; margin:0; }
+.guided .recipe-entry:focus-within .action-tip { display:none; }
+.tour-selected { display:grid; place-items:center; color:#45653d; min-height:34px; font-size:14px; font-weight:600; }
+.tour-compare { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); text-align:center; }
+.tour-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:stretch; }
+.tour-pair article { position:relative; display:flex; }
+.tour-pair article button:not(.view-photo) {
+  display:flex; flex-direction:column; align-items:stretch; flex:1; min-width:0;
+  overflow:hidden; background:#fffbf5; border:1px solid #cdb18a; border-radius:14px;
+  box-shadow:0 3px 9px #4427120d; overflow-wrap:anywhere;
+}
+.tour-pair img { width:100%; height:clamp(99px,18dvh,160px); object-fit:cover; }
+.tour-pair button > strong { font-size:15px; padding:10px 0 5px; }
+.tour-pair button > span { color:#69311d; font-size:17px; font-weight:700; padding:4px 6px 12px; }
+.tour-pair small { color:#725f48; font-size:13px; display:block; font-weight:500; }
+.tour-pair b { display:flex; align-items:center; justify-content:center; background:var(--wine); color:white; margin-top:auto; min-height:47px; font-size:15px; }
+.phone .tour-pair .view-photo { inset:5px 5px auto auto; width:38px; height:38px; border-radius:50%; background:#22140bbc; display:grid; place-items:center; }
+.tour-pair .view-photo::before { content:""; width:14px; height:14px; border:2px solid white; border-radius:50%; transform:translate(-2px,-2px); }
+.tour-pair .view-photo::after { content:""; position:absolute; top:23px; left:21px; width:8px; height:2px; border-radius:2px; background:white; transform:rotate(45deg); }
+.phone .tour-compare .full-button { margin:4px 0 0; }
+.tour-bowls { display:grid; gap:14px; }
+.guided .tour-bowls .bowl-choice b {
+  display:grid; place-items:center; width:32px; height:32px; background:#faebd2; color:var(--wine); border-radius:50%;
+}
+.guided .tour-bowls [aria-pressed=true] b { color:white; background:var(--wine); }
+.shared-note { font-size:14px; font-weight:700; color:#3a633e; }
+.guided .family-community-home .action-tip { margin:0 0 12px; }
+.phone .guided .family-feed-card[data-mine=true] { cursor:pointer; }
+.dish-chat > .action-tip { margin:2px 0 12px; }
+.dish-chat:has(.chat-send:enabled) .action-tip span::after { display:none; }
+.guided .ink-tray:has(.action-tip) > p { display:none; }
+.dish-chat:has(.action-tip) .chat-log:empty { padding:0; }
+.ink-tray .action-tip { margin-bottom:12px; }
+.tour-recap { display:grid; margin:0; padding:0; list-style:none; border:1px solid #decbb2; border-radius:14px; background:#fffdf8; }
+.tour-recap li { display:flex; align-items:center; gap:12px; padding:12px; }
+.tour-recap li + li { border-top:1px solid #e4d4bd; }
+.tour-recap li::after {
+  content:"✓"; margin-left:auto; color:white; display:grid; place-items:center; border-radius:50%;
+  background:#52764c; flex:0 0 24px; height:24px; font-size:14px; font-weight:700;
+}
+.tour-recap img,.tour-recap .chapter-icon { width:clamp(52px,8dvh,72px); aspect-ratio:1; object-fit:cover; border-radius:9px; flex-shrink:0; }
+.tour-recap small { display:block; color:var(--wine); font-weight:600; font-size:13px; margin-bottom:3px; }
+.tour-recap strong { font-size:16px; }
+.tour-recap li div { min-width:0; }
+.tour-recap li :is(strong,p) { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.tour-recap li:last-child strong { white-space:normal; }
+@media(max-width:360px) {
+  .tour-toolbar, .tour-steps { gap:3px; font-size:12px; }
+  .tour-toolbar { padding-left:6px; }
+  .tour-steps > span + span::before { margin-right:2px; }
+  .phone .tour-toolbar .context-help { padding-inline:4px; font-size:12px; }
+  .tour-switch.compact { font-size:12px; }
+  .tour-pair b { font-size:14px; }
+}
+@media(max-height:720px), (max-width:360px) {
+  .action-tip > span { min-height:29px; font-size:13px; padding-block:3px; }
+  .action-tip > span svg { width:19px; height:19px; }
+  .training-home > .action-tip { margin:3px 0 7px; }
+  .tour-selected { min-height:30px; font-size:13px; }
+  .phone .guided:has(.tour-compare,.supreme-detail,.thread-page,.lesson-round,.tour-bowls) { gap:6px; }
+  .guided .photo-frame img { height:clamp(108px,22dvh,160px); }
+  .guided .supreme-hero { height:clamp(101px,18dvh,136px); }
+  .guided .supreme-detail .recipe-tip { margin-bottom:6px; }
+  .guided .supreme-paper { padding-block:6px 12px; }
+  .guided .supreme-composition > div { min-height:26px; }
+  .phone .guided .supreme-composition :is(dt,dd) { padding-block:3px; }
+  .guided .supreme-paper .action-tip { margin-block:0 9px; }
+  .tour-compare { gap:10px; }
+  .guided .supreme-editor .recipe-extra summary { padding-block:6px; }
+  .guided .thread-post .family-detail-photo { width:23%; }
+  .tour-recap li { padding:8px; gap:8px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .action-tip > span { animation:tip-in .22s cubic-bezier(.19,.86,.34,1.24) both; }
+  .action-tip svg { animation:guide-hand .8s ease-in-out .25s 2; transform-origin:bottom center; }
+}
+@keyframes tip-in { from { opacity:0; translate:0 4px; scale:.94; } to { opacity:1; translate:0 0; scale:1; } }
+@keyframes guide-hand { 50% { transform:translateY(-2px) rotate(-9deg); } }

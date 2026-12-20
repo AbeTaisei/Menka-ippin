@@ -2,22 +2,25 @@ export const chapters = {
   lesson: {
     number: "第一章",
     title: "師匠との修行",
-    summary: "お題を選んで、コツを学ぶ",
-    prompt: ["初級の写真から、作ってみたい", "ラーメンを選びましょう。"],
+    summary: "写真で挑戦し、助言で再挑戦",
+    steps: ["お題", "提出", "再挑戦"],
+    prompt: "師匠のひと言で、次の一杯はどう変わる？",
     action: "お題を見る",
   },
   myBowl: {
     number: "第二章",
     title: "私の一杯",
     summary: "麺や具材を自分好みに変える",
-    prompt: ["たまごラーメンの麺や具材を", "好きなものに変えてみましょう。"],
+    steps: ["レシピ", "試作", "比較"],
+    prompt: "いつもの一杯を、自分好みに。",
     action: "レシピを見る",
   },
   exhibitShare: {
     number: "第三章",
     title: "みんなに共有",
-    summary: "家族の投稿にスタンプを送る",
-    prompt: ["家族に見せたい一杯を選んで、", "スタンプを送ってみましょう。"],
+    summary: "家族の投稿に感想を送る",
+    steps: ["共有", "投稿", "感想"],
+    prompt: "家族に一杯を見せて、感想を交わそう。",
     action: "一杯を選ぶ",
   },
 } as const;
@@ -26,22 +29,6 @@ export type Chapter = keyof typeof chapters;
 export const stages = Object.keys(chapters) as Chapter[];
 
 const artwork = {
-  lesson: <>
-    <circle cx="48" cy="48" r="47" fill="#f9e6cc" stroke="none" />
-    {/* 師匠のはちまきと作務衣 */}
-    <path fill="#fffdf6" d="M28 32Q14 22 10 31l14 6q-11 0-12 13l16-10Z" />
-    <path fill="#334e5a" d="M19 78q3-17 29-17t29 17q-29 21-58 0Z" />
-    <path fill="#fffaf0" d="m34 64 14 12 14-12-7-4H41Z" />
-    <path d="m30 66 19 17 17-16M38 65l10 9 10-9m-8 9-4 5" />
-    <path fill="#ffdab1" d="M25 41c-9-2-8 13 1 13 2 9 11 15 22 15s20-6 22-15c9 0 10-15 1-13V31H25Z" />
-    <path fill="#42332c" d="M25 45q-7-31 23-32 29 0 23 32l-6-10H31Z" />
-    <path fill="#fffdf6" d="M23 27q25-8 50 0l-1 10q-24-7-48 0Z" />
-    <circle fill="#c44e39" stroke="none" cx="48" cy="28" r="3.5" />
-    <path d="m33 40 8 1m14 0 8-1m-29 9q3-6 7 0m14 0q4-6 7 0" strokeWidth="3" />
-    <path d="M42 56q6 7 12 0" />
-    <path d="M31 54h4m26 0h4" stroke="#ed9374" strokeWidth="4" />
-    <path d="M77 16v9m-4.5-4.5h9" stroke="#b9782c" />
-  </>,
   myBowl: <>
     <circle cx="48" cy="48" r="47" fill="#f9e4df" stroke="none" />
     {/* 湯気、箸、海苔と味玉 */}
@@ -71,6 +58,7 @@ const artwork = {
 };
 
 export function ChapterIcon({ stage }: { stage: Chapter }) {
+  if (stage === "lesson") return <img className="chapter-icon mentor-mark" src="images/masters/gen.jpg" alt="" />;
   return <svg aria-hidden="true" className="chapter-icon" viewBox="0 0 96 96"
     fill="none" stroke="#482b21" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
     {artwork[stage]}
