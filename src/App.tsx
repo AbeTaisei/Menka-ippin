@@ -733,7 +733,7 @@ export default function App() {
     (item.assessment || item.photoReview) && item.challengeId === selectedTraining.id ? Math.max(best, item.score) : best, 0);
 
   const recordDemo = (attempt: TrainingAttempt) => {
-    // 展示写真と持ち込み写真は採点項目が異なる。比較は同じ方法の中だけで行う。
+    // サンプル写真と持ち込み写真は採点項目が異なる。比較は同じ方法の中だけで行う。
     const sameMethod = (attempt.photoReview?.source === "upload") === (latestTrainingAttempt?.photoReview?.source === "upload");
     const first = sameMethod ? firstGrade : undefined;
     if (guidedLesson) setFirstGrade(first
@@ -753,8 +753,8 @@ export default function App() {
     recordDemo({
       id: "photo-" + Date.now(), challengeId: selectedTraining.id, image,
       photoReview: { ...result, xp: earned }, score: result.score, next: result.next,
-      review: result.source === "upload" ? "写真の参考点" : "展示写真の講評例",
-      ingredients: "", effort: "", impression: "", good: "", date: "展示中",
+      review: result.source === "upload" ? "写真の参考点" : "サンプルの講評例",
+      ingredients: "", effort: "", impression: "", good: "", date: "デモ中",
     });
   };
 
@@ -970,7 +970,7 @@ export default function App() {
     move(7);
   };
   const starter: SupremeCup = {
-    ...emptySupremeCup, id: "museum-base", generation: 1, date: "展示用の見本",
+    ...emptySupremeCup, id: "museum-base", generation: 1, date: "デモ用の見本",
     title: "休日のたまごラーメン", image: "images/yofukashi-tamago.png",
     soup: "醤油", noodle: "細麺", ingredients: "卵・ねぎ", chashu: "なし",
     aromaticOil: "なし", finish: "溶き卵をふんわり仕上げる", commitment: "ほっとするやさしい味",
@@ -984,7 +984,7 @@ export default function App() {
   const posted = bowls.filter(bowl => shared.includes(bowl.id));
   const example: FamilyDish = {
     ...(initialFamily.find(dish => dish.id !== selectedTraining.id && bowls.every(bowl => bowl.image !== dish.image && bowl.name !== dish.title)) ?? initialFamily[0]),
-    maker: person === "tomoko" ? "kenta" : "tomoko", date: "展示例", registeredAt: "家族の投稿例",
+    maker: person === "tomoko" ? "kenta" : "tomoko", date: "投稿例", registeredAt: "家族の投稿例",
     score: undefined, kind: "prototype",
     reactions: Object.fromEntries(marks.map(mark => [mark, [person]])),
   };
@@ -1100,22 +1100,22 @@ export default function App() {
     ["写真をタップしてお題を選ぶ", "初級は1工程、中級は2工程、上級は3工程。経験値（XP）で鍵が開きます。"],
     ["見本とヒントを確認", "食材と手順を確認しましょう。ヒントは全部見ても減点されません。"],
     reviewing
-      ? ["仕上げと食べ比べ", "見本を見て、できたことを選びます。食べ比べは見本の回答で試せます。展示中の点数や経験値は保存されません。"]
-      : ["写真と具材を確認", "展示では見本の写真と具材を用意しました。そのまま次に進めます。"],
+      ? ["仕上げと食べ比べ", "見本を見て、できたことを選びます。食べ比べは見本の回答で試せます。デモ中の点数や経験値は保存されません。"]
+      : ["写真と具材を確認", "デモでは見本の写真と具材を用意しました。そのまま次に進めます。"],
     ["参考点と経験値", "具材・スープ・手順・盛り付け・師匠の一問・食べ比べの合計が参考点です。写真や味を自動で判定する機能はありません。"],
-    ["私の一杯とは", "くり返し作りたいレシピを改良する場所です。師匠のお題とは別に、何度でも食べたい自分の味を登録します。展示ではたまごラーメンを例に、試作と比較を体験できます。"],
+    ["私の一杯とは", "くり返し作りたいレシピを改良する場所です。師匠のお題とは別に、何度でも食べたい自分の味を登録します。デモではたまごラーメンを例に、試作と比較を体験できます。"],
     ["材料を変えて試作", "たとえば「麺」を選んで太麺を試しましょう。変更した項目には印が付きます。「元に戻す」でその項目だけ戻せます。"],
     ["二杯を比べる", "左が元の一杯、右が試作です。変更点を見て、試作を採用するか、もう少し直すか、元の一杯を残すか選びます。"],
     ["レシピの完成", "ここに表示されたレシピがあなたの一杯です。戻ると選び直せます。次の章では修行の一杯も別に選べます。"],
     ["共有する一杯を選択", "見せたい一杯を押してチェックを付けます。両方選んでも大丈夫です。取り消すときはもう一度押します。"],
-    ["一杯を選んでチャットを開く", "投稿を押すと会話を始められます。家族からの返信は展示用の見本です。"],
-    ["感想を送ってみよう", "短い例文は押すだけで送れます。自分で入力して送信しても、スタンプを選んでも、まとめに進めます。返事は展示用の例です。"],
-    ["体験のあとに", "展示中の試作、チャット、スタンプは通常の記録には保存されません。"],
+    ["一杯を選んでチャットを開く", "投稿を押すと会話を始められます。家族からの返信はデモ用の見本です。"],
+    ["感想を送ってみよう", "短い例文は押すだけで送れます。自分で入力して送信しても、スタンプを選んでも、まとめに進めます。返事はデモ用の例です。"],
+    ["チュートリアルのあとに", "デモ中の試作、チャット、スタンプは通常の記録には保存されません。"],
   ];
   const regularGuide: Partial<Record<Screen,string[]>> = {
     training: guides[0], trainingDetail: guides[1], trainingResult: guides[3],
     trainingSubmit: ["一杯を提出する", "写真、使ったスープ、具材を選び、手順・盛り付けを確認して、師匠の一問に答えます。食べ比べは任意です。写真は再読み込みで消えます。"],
-    trainingRecords: ["修行の記録", "お題ごとの参考点と工夫を振り返れます。展示用の見本記録も含まれます。"],
+    trainingRecords: ["修行の記録", "お題ごとの参考点と工夫を振り返れます。サンプルの記録も含まれます。"],
     supreme: ["私の一杯","お気に入りのレシピを試作し、元と比べて残す一杯を選びます。以前の一杯は履歴から確認できます。"], supremePrototype: guides[5], supremeCompare: guides[6],
     supremeEdit: ["私の一杯を編集", "変えたい項目をタップして、候補を選ぶか自由に入力します。変更した項目は個別に元に戻せます。"],
     quickCreate: ["一杯を記録する", "写真と名前で記録できます。撮影した写真は再読み込みで消えますが、名前とメモはこのブラウザーに残ります。"],
@@ -1127,11 +1127,11 @@ export default function App() {
     guides[0],
     [["スープを選ぶ", "具材を丼に置く", "手順を選ぶ", "仕上がりを確認して提出"][cookingStep], "1杯目はスープを選んだら具なしでも提出できます。盛り付けは具をタップしてから丼の位置を選ぶか、指で運びます。手順と師匠の一問を選び、提出後に採点の理由を確認しましょう。"],
     ["師匠の指摘を確認", "採点の理由にある「直す」から、気になる工程に直接戻れます。指摘を直すときは、今作った丼をそのまま使えます。"],
-    ["最初の一杯と比較", "点数は選んだスープ・具材・位置・手順・一問の合計。展示では食べ比べを省くため最高90点です。何度でも作り直せます。"],
+    ["最初の一杯と比較", "点数は選んだスープ・具材・位置・手順・一問の合計。デモでは食べ比べを省くため最高90点です。何度でも作り直せます。"],
   ];
   const photoGuide = [
-    ["写真で挑戦するお題を選ぶ", "作った一杯の写真を提出します。手元に写真がないときは、展示写真で講評と再挑戦を体験できます。"],
-    [firstGrade ? "もう一杯、写真で挑戦" : "一杯の写真を提出", "丼を中央に入れて撮影するか、写真を選んで師匠に提出します。端末内で見本と色や明暗を比べます。展示写真なら、具材や盛り付けの講評例を読めます。"],
+    ["写真で挑戦するお題を選ぶ", "作った一杯の写真を提出します。手元に写真がないときは、サンプル写真で講評と再挑戦を体験できます。"],
+    [firstGrade ? "もう一杯、写真で挑戦" : "一杯の写真を提出", "丼を中央に入れて撮影するか、写真を選んで師匠に提出します。端末内で見本と色や明暗を比べます。サンプル写真なら、具材や盛り付けの講評例を読めます。"],
     ["師匠の助言を確認", "点数の下に採点の理由があります。助言をヒントに別の写真を提出すると、最初の一杯と比べられます。"],
     ["最初の一杯と比較", "同じ採点方法での最初の一杯と比べます。100点満点で、再提出は自己ベストの更新分だけ経験値になります。"],
   ];
@@ -1153,7 +1153,7 @@ export default function App() {
         <h3>現在は「{ranks[rankIndex]}」・{xp} XP</h3>
         <p>お題の最高点を初級は1倍、中級は2倍、上級は3倍して加算。再挑戦は更新分だけです。</p>
         <ol>{ranks.map((rank,i) => <li key={rank} aria-current={rankIndex === i ? "step" : undefined}><span>{thresholds[i]} XP</span><strong>{rank}</strong>{["初級から開始","中級が開く","上級が開く","全級に挑戦","最高ランク"][i]}</li>)}</ol>
-        <p>{nextRankAt && "次の「"+ranks[rankIndex+1]+"」まであと"+(nextRankAt-xp)+" XP。"}{inLesson ? "展示の経験値は通常モードには引き継がれません。" : "見本の記録にXPはつきません。以前のランクは引き継ぎます。"}</p>
+        <p>{nextRankAt && "次の「"+ranks[rankIndex+1]+"」まであと"+(nextRankAt-xp)+" XP。"}{inLesson ? "デモの経験値は通常モードには引き継がれません。" : "見本の記録にXPはつきません。以前のランクは引き継ぎます。"}</p>
       </>}
       <TouchOption />
       <button className="primary-button" onClick={() => helpRef.current?.close()}>閉じて続ける</button>
@@ -1166,9 +1166,9 @@ export default function App() {
   const phase = inLesson ? lessonPhase : inWorkshop ? page - 4 : sharePhase;
 
   const Exhibit = (step: Chapter) => <GuideContext.Provider value={showTips}>
-    <div className="museum guided" role="region" aria-label="展示体験">
+    <div className="museum guided" role="region" aria-label="チュートリアル">
     <header><button onClick={previousPage}>‹ 戻る</button>
-      <strong><ChapterIcon stage={step} />{page === 11 ? "まとめ" : (stages.indexOf(step)+1) + " / 3　" + chapters[step].title}</strong><button onClick={openSolo}>ホーム</button></header>
+      <strong>{page === 11 ? "チュートリアル完了" : <><ChapterIcon stage={step} />{stages.indexOf(step)+1} / 3　{chapters[step].title}</>}</strong><button onClick={openSolo}>ホーム</button></header>
     <div className="chapter-line">{stages.map((item,i) => <i key={item} className={i <= stages.indexOf(step) ? "filled" : ""}/>)}</div>
     {page !== 11 && <div className="tour-toolbar">
       {inLesson && page > 0 && lessonMode !== "photo"
@@ -1213,31 +1213,36 @@ export default function App() {
         ? <div className="tour-selected" role="status">{shared.length}杯を選択中 ・ タップで選び直せます</div>
         : <ActionTip>一杯をタップ。両方でもOK</ActionTip>}
       <div className="tour-bowls">{bowls.map(bowl => <button key={bowl.id} className="tour-choice bowl-choice" aria-pressed={shared.includes(bowl.id)} onClick={() => setShared(items => items.includes(bowl.id) ? items.filter(id => id !== bowl.id) : [...items,bowl.id])}>{bowlCard(bowl)}<b>{shared.includes(bowl.id) ? "✓" : "＋"}</b></button>)}</div>
-      <p className="photo-note">展示用です。実際に家族には送信されません。</p>
+      <p className="photo-note">デモのため、実際の家族には送信しません。</p>
       <ActionTip when={!!shared.length} reveal>選んだ一杯を共有しよう</ActionTip>
       <button className="primary-button" disabled={!shared.length} onClick={() => move(9)}>{shared.length ? shared.length + "杯を家族に共有する" : "一杯を選んでください"}</button>
     </>}
     {page === 9 && FamilyHome()}
     {page === 10 && FamilyDetail(demoPost)}
-    {page === 11 && <>
-      <div className="chapter-heading"><small>全3章を体験しました</small><h1>ここからは、あなたの一杯を。</h1></div>
-      <ol className="tour-recap">
-        <li><img src={bowls[0].image} alt="" /><div><small>師匠との修行</small><strong>{guidedLesson && firstGrade && firstGrade.count > 1 && firstGrade.score + "点 → "}{score}点</strong></div></li>
-        <li><img src={finalCup.image} alt="" /><div><small>私の一杯</small><strong>{finalCup.title}</strong>
+    {page === 11 && <main className="demo-recap">
+      <div className="recap-name">
+        <h1>麵日和</h1>
+        <p>ラーメン作りを、気軽な趣味に。</p>
+      </div>
+      <ol className="tour-recap" aria-label="今回の振り返り">
+        <li><img src={bowls[0].image} alt="" /><div><small>師匠に学ぶ</small><strong>{guidedLesson && firstGrade && firstGrade.count > 1 && firstGrade.score + "点 → "}{score}点</strong></div></li>
+        <li><img src={finalCup.image} alt="" /><div><small>自分のレシピを残す</small><strong>{finalCup.title}</strong>
           <p>{[finalCup.soup, finalCup.noodle].filter(Boolean).join(" ・ ")}</p></div></li>
-        <li><ChapterIcon stage="exhibitShare" /><div><small>みんなに共有</small><strong>{[shared.length && shared.length + "杯を共有", demoChatCount && "感想を" + demoChatCount + "件", marks.length && "スタンプ" + marks.length + "個"].filter(Boolean).join(" ・ ")}</strong></div></li>
+        <li><ChapterIcon stage="exhibitShare" /><div><small>家族と感想を交わす</small><strong>{[shared.length && shared.length + "杯を共有", demoChatCount && "感想を" + demoChatCount + "件", marks.length && "スタンプ" + marks.length + "個"].filter(Boolean).join(" ・ ")}</strong></div></li>
       </ol>
-      <ActionTip>体験完了！ ホームで自由に試そう</ActionTip>
-      <button className="primary-button" onClick={openSolo}>体験を終えて、ホームへ →</button>
-      <p>展示中の一杯やチャットは通常の記録には残りません。</p>
-    </>}
+      <p className="recap-message">作る楽しみが、家族の会話に。</p>
+      <div>
+        <p className="photo-note">デモの内容は通常の記録には残りません。</p>
+        <button className="museum-end" onClick={() => setScreen("title")}>タイトルに戻る</button>
+      </div>
+    </main>}
     </div>
   </GuideContext.Provider>;
 
   const Purpose = () => <main className="app-purpose" aria-labelledby="purpose-heading">
     <div className="purpose-copy">
       <small>麵日和とは</small>
-      <h1 id="purpose-heading">作る楽しみが、<br />家族の会話に。</h1>
+      <h1 id="purpose-heading">いつもの一杯を、<br />自分だけの味に。</h1>
     </div>
     <figure className="purpose-story">
       <img src="images/yofukashi-tamago.png" alt="ふんわりと溶き卵をのせた、ねぎ入りのラーメン" />
@@ -1246,20 +1251,20 @@ export default function App() {
         <span>どうやって作ったの？</span>
       </figcaption>
     </figure>
-    <p><strong>ラーメン作りを気軽に楽しむアプリです。</strong>
-      いつもの一杯に加えた工夫を<br />写真とメモに残して、自分好みの味へ。
+    <p><strong>師匠に学んだコツを、次の一杯に。</strong>
+      工夫を写真とレシピに残す。<br />その一杯が、家族と話すきっかけに。
     </p>
     <div className="tour-actions">
-      <button className="primary-button" onClick={() => setScreen("overview")}>体験の流れを見る <span aria-hidden="true">→</span></button>
+      <button className="primary-button" onClick={() => setScreen("overview")}>3つの使い方を見る <span aria-hidden="true">→</span></button>
       <button className="museum-end" onClick={() => setScreen("title")}>タイトルに戻る</button>
     </div>
   </main>;
 
   const Overview = () => <main className="tour-overview">
     <header>
-      <small>麵日和</small>
-      <h1>展示体験の流れ</h1>
-      <p>写真がなくても体験できます。</p>
+      <small>チュートリアル</small>
+      <h1>麵日和でできること</h1>
+      <p>サンプル写真で一緒に試してみましょう。</p>
     </header>
     <ol aria-label="体験の順番">{stages.map(stage => (
       <li key={stage}>
@@ -1284,9 +1289,9 @@ export default function App() {
   const Title = () => <main className="cover">
     <div className="cover-art"><img src="images/sudachi-ramen.png" alt="" /><span aria-hidden="true"><i/><i/><i/></span></div>
     <div><h1>麵日和</h1><small>めんびより</small>
-      <p><strong>50代から、いつもの一杯を趣味に。</strong></p>
+      <p><strong>50代から、ラーメン作りを趣味に。</strong></p>
     </div>
-    <div className="museum-entry"><button className="primary-button" onClick={() => { setShowTips(true); setLessonMode("photo"); setFirstGrade(undefined); setDemoDraft(emptyTrainingDraft); setDemoLevel("初級"); setDemoAttempts([]); setChosenCup(null); setDemoMessages({}); setDemoPostId(""); setMarks([]); setShared([]); setScreen("purpose"); }}>アプリを体験する <span aria-hidden="true">→</span></button><button className="museum-end" onClick={openSolo}>通常モードで自由に見る</button></div>
+    <div className="museum-entry"><button className="primary-button" onClick={() => { setShowTips(true); setLessonMode("photo"); setFirstGrade(undefined); setDemoDraft(emptyTrainingDraft); setDemoLevel("初級"); setDemoAttempts([]); setChosenCup(null); setDemoMessages({}); setDemoPostId(""); setMarks([]); setShared([]); setScreen("purpose"); }}>デモを始める <span aria-hidden="true">→</span></button><button className="museum-end" onClick={openSolo}>通常モードで自由に見る</button></div>
   </main>;
 
   const SoloHome = () => (
@@ -1487,7 +1492,7 @@ export default function App() {
     return <><Header title="私の一杯の目標" /><main className="content goal-screen compact-form"><div className="page-intro"><small>後から何度でも編集できます</small><h1>目指す一杯を具体的に</h1><p>決まっている項目だけで大丈夫。選択肢から気軽に設定できます。</p></div><section className="goal-form-card"><span className="form-number">一</span><div><label className="field-label">作りたいラーメンの名前 <small>任意</small><input value={draft.goal} onChange={(event) => setDraft((current) => ({ ...current, goal: event.target.value }))} placeholder="例：究極の濃厚醤油ラーメン" /></label></div></section><section className="goal-form-card"><span className="form-number">二</span><div><h2>スープの種類 <small>任意</small></h2><div className="form-chips">{soups.map((item) => <button className={draft.targetSoup === item ? "selected" : ""} key={item} onClick={() => setDraft((current) => { const targetSoup = current.targetSoup === item ? "" : item; return { ...current, targetSoup, soup: targetSoup, flavor: flavorFromSoup(targetSoup, current.flavor) }; })}>{item}</button>)}</div></div></section><section className="goal-form-card"><span className="form-number">三</span><div><h2>目指したい味や特徴 <small>複数選択できます</small></h2><div className="form-chips wide">{traits.map((item) => <button className={draft.targetTraits.includes(item) ? "selected" : ""} key={item} onClick={() => toggle("targetTraits", item)}>{item}</button>)}</div>{draft.targetTraits.includes("その他") && <input className="inline-input" value={draft.otherTrait} onChange={(event) => setDraft((current) => ({ ...current, otherTrait: event.target.value }))} placeholder="自由に特徴を書く" />}</div></section><section className="goal-form-card"><span className="form-number">四</span><div><h2>こだわりたいポイント <small>複数選択できます</small></h2><div className="form-chips">{priorities.map((item) => <button className={draft.priorities.includes(item) ? "selected" : ""} key={item} onClick={() => toggle("priorities", item)}>{item}</button>)}</div></div></section><button className="primary-button full-button" onClick={saveGoal}>この目標を保存して試作へ</button><p className="fineprint">未入力の項目は、作りながら後で追加できます。</p></main></>;
   };
 
-  const QuickCreate = () => <><Header title={quickDraft.id ? "一杯の記録を編集" : quickDraft.shared ? "一杯を投稿" : "一杯を記録する"} /><main className="content quick-create"><div className="page-intro"><small>写真と名前だけで完成</small><h1>{quickDraft.id ? "記録を編集する" : "一杯に名前をつけよう"}</h1><p>選んだ写真は再読み込みで消えます。名前とメモは残ります。</p></div>{quickDraft.image ? <div className="quick-photo"><img src={quickDraft.image} alt="登録するラーメン" /><button onClick={() => setQuickDraft((current) => ({ ...current, image: "" }))}>写真を外す</button></div> : <div className="quick-photo-empty"><Icon name="camera" size={36} /><strong>ラーメンの写真</strong><span>{quickDraft.id ? "写真の再選択は任意です" : "新規登録には写真が必要です"}</span></div>}<input ref={quickCameraInput} className="hidden-input" type="file" accept="image/*" capture="environment" onChange={chooseQuickFile} /><input ref={quickAlbumInput} className="hidden-input" type="file" accept="image/*" onChange={chooseQuickFile} /><div className="quick-photo-actions"><button className="primary-button" onClick={() => quickCameraInput.current?.click()}>写真を撮る</button><button className="outline-button" onClick={() => quickAlbumInput.current?.click()}>アルバムから選ぶ</button></div><button className="sample-button" onClick={() => setQuickDraft((current) => ({ ...current, image: "images/yofukashi-tamago.png" }))}><Icon name="sparkle" size={17} />展示用の写真で試す</button><label className="field-label">ラーメンの名前 <span className="required-mark">必須</span><input value={quickDraft.title} onChange={(event) => setQuickDraft((current) => ({ ...current, title: event.target.value }))} placeholder="例：夜更かしたまごラーメン" /></label><label className="field-label">説明・メモ <small>任意</small><textarea value={quickDraft.note} onChange={(event) => setQuickDraft((current) => ({ ...current, note: event.target.value }))} placeholder="作ったときのことを、ひとこと" /></label><p className="auto-date">{quickDraft.shared ? "名前とメモをみんなに共有します（このブラウザー内のみ）。" : "作成日は保存時に自動で記録されます。"}</p><button className="primary-button full-button" disabled={(!quickDraft.id && !quickDraft.image) || !quickDraft.title.trim()} onClick={saveQuickRamen}>{quickDraft.id ? "変更を保存する" : quickDraft.shared ? "アルバムに保存して投稿" : "自分のアルバムに保存する"}</button></main></>;
+  const QuickCreate = () => <><Header title={quickDraft.id ? "一杯の記録を編集" : quickDraft.shared ? "一杯を投稿" : "一杯を記録する"} /><main className="content quick-create"><div className="page-intro"><small>写真と名前だけで完成</small><h1>{quickDraft.id ? "記録を編集する" : "一杯に名前をつけよう"}</h1><p>選んだ写真は再読み込みで消えます。名前とメモは残ります。</p></div>{quickDraft.image ? <div className="quick-photo"><img src={quickDraft.image} alt="登録するラーメン" /><button onClick={() => setQuickDraft((current) => ({ ...current, image: "" }))}>写真を外す</button></div> : <div className="quick-photo-empty"><Icon name="camera" size={36} /><strong>ラーメンの写真</strong><span>{quickDraft.id ? "写真の再選択は任意です" : "新規登録には写真が必要です"}</span></div>}<input ref={quickCameraInput} className="hidden-input" type="file" accept="image/*" capture="environment" onChange={chooseQuickFile} /><input ref={quickAlbumInput} className="hidden-input" type="file" accept="image/*" onChange={chooseQuickFile} /><div className="quick-photo-actions"><button className="primary-button" onClick={() => quickCameraInput.current?.click()}>写真を撮る</button><button className="outline-button" onClick={() => quickAlbumInput.current?.click()}>アルバムから選ぶ</button></div><button className="sample-button" onClick={() => setQuickDraft((current) => ({ ...current, image: "images/yofukashi-tamago.png" }))}><Icon name="sparkle" size={17} />サンプル写真で試す</button><label className="field-label">ラーメンの名前 <span className="required-mark">必須</span><input value={quickDraft.title} onChange={(event) => setQuickDraft((current) => ({ ...current, title: event.target.value }))} placeholder="例：夜更かしたまごラーメン" /></label><label className="field-label">説明・メモ <small>任意</small><textarea value={quickDraft.note} onChange={(event) => setQuickDraft((current) => ({ ...current, note: event.target.value }))} placeholder="作ったときのことを、ひとこと" /></label><p className="auto-date">{quickDraft.shared ? "名前とメモをみんなに共有します（このブラウザー内のみ）。" : "作成日は保存時に自動で記録されます。"}</p><button className="primary-button full-button" disabled={(!quickDraft.id && !quickDraft.image) || !quickDraft.title.trim()} onClick={saveQuickRamen}>{quickDraft.id ? "変更を保存する" : quickDraft.shared ? "アルバムに保存して投稿" : "自分のアルバムに保存する"}</button></main></>;
 
   const [savedQuickId, setSavedQuickId] = useState("");
   const savedQuick = quickRamens.find(item => item.id === savedQuickId);
@@ -1815,7 +1820,7 @@ export default function App() {
   const TaskScreen = () => <><Header title={draft.choice ? draft.freeform ? "自由な一杯を記録" : `${currentMaster.name}のお題` : "家族に投稿する"} family={!draft.choice} /><main className="content task-screen">
     {draft.choice ? draft.freeform ? <section className="active-task free-task"><div className="task-master"><Icon name="bowl" size={34} /><div><small>決まりごとはありません</small><h1>好きな方法で、一杯を作ろう</h1></div></div><p>スープや麺を選ばなくても大丈夫。できたら写真と名前だけで記録できます。</p></section> : <section className="active-task"><div className="task-master"><MasterPortrait id={draft.master} small /><div><small>今日試すこと</small><h1>{draft.choice}</h1></div></div><p>{currentMaster.challenge}</p><div className="task-reminder">この画面は閉じても大丈夫。<br />選んだ工夫を覚えておきます。</div></section> : <div className="page-intro family-register-intro"><small>家族への投稿</small><h1>できた一杯を、一枚</h1><p>写真と名前を添えて、家族に共有します。</p></div>}
     {draft.photo ? <section className="resume-photo"><img src={draft.photo} alt="仮保存した一杯" /><div><small>写真は仮保存されています</small><strong>さあ、のびる前にどうぞ</strong><p>食べ終わったら、ここから名づけられます。</p></div><button className="primary-button full-button" onClick={() => setScreen("register")}>この一杯に名前をつける</button></section> :
-      <><button className="primary-button photo-main" onClick={() => cameraInput.current?.click()}><Icon name="camera" size={25} /><span><strong>できた一杯を撮る</strong><small>撮った時点で仮保存します</small></span></button><button className="outline-button" onClick={() => albumInput.current?.click()}>アルバムから写真を選ぶ</button><button className="sample-button" onClick={useSample}><Icon name="sparkle" size={17} />展示用の見本写真で試す</button></>}
+      <><button className="primary-button photo-main" onClick={() => cameraInput.current?.click()}><Icon name="camera" size={25} /><span><strong>できた一杯を撮る</strong><small>撮った時点で仮保存します</small></span></button><button className="outline-button" onClick={() => albumInput.current?.click()}>アルバムから写真を選ぶ</button><button className="sample-button" onClick={useSample}><Icon name="sparkle" size={17} />サンプル写真で試す</button></>}
     <input ref={cameraInput} className="hidden-input" type="file" accept="image/*" capture="environment" onChange={chooseFile} /><input ref={albumInput} className="hidden-input" type="file" accept="image/*" onChange={chooseFile} />
     {draft.photo && <button className="text-switch" onClick={() => setDraft((d) => ({ ...d, photo: "" }))}>写真を撮り直す</button>}
   </main></>;
@@ -1859,7 +1864,7 @@ export default function App() {
   const FamilyHome = () => <>
     {!chapter && <Header title="みんなに共有" family action={<button className="family-header-action" onClick={() => setScreen("group")}><Icon name="user" size={18} />設定</button>} />}
     <main className="content family-community-home">
-      {chapter ? <div className="shared-note" role="status">{posted.length ? "✓ " + posted.length + "杯を共有しました（展示）" : "自分の投稿はありません"}</div> : <>
+      {chapter ? <div className="shared-note" role="status">{posted.length ? "✓ " + posted.length + "杯を共有しました（デモ）" : "自分の投稿はありません"}</div> : <>
         <div className="guide-line"><span>一杯を押してチャットを開く</span>{helpButton}</div>
         <section className="family-group-summary">
           <div className="family-group-icon"><Icon name="family" size={24} /></div>
@@ -1958,7 +1963,7 @@ export default function App() {
           </button>
           <button className="outline-button family-back-button" onClick={() => move(9)}>みんなの投稿に戻る</button>
           {mine && <button className="delete-post" onClick={() => {
-            if (!window.confirm("「" + dish.title + "」の展示投稿とチャットを削除しますか？")) return;
+            if (!window.confirm("「" + dish.title + "」のデモ用の投稿とチャットを削除しますか？")) return;
             setShared(items => items.filter(id => "exhibit-" + id !== dish.id));
             setDemoMessages(current => ({ ...current, [dish.id]: [] }));
             move(9);
@@ -1986,7 +1991,7 @@ export default function App() {
     </>;
   };
 
-  const GroupScreen = () => <><Header title="グループ設定" family /><main className="content family-settings"><div className="page-intro"><small>家族とつながる</small><h1>グループ設定</h1><p>体験用です。コードは照合されず、投稿はグループ間で共通です。</p></div>{group.joined && <section className="settings-card active-group-card"><div className="settings-card-heading"><Icon name="family" size={26} /><div><small>現在のグループ</small><h2>{group.name}</h2><p>参加メンバー　智子・健太</p></div></div><div className="invite-code-row"><div><small>招待コード</small><code>{group.code}</code></div><button onClick={() => { navigator.clipboard?.writeText(group.code); setInviteCopied(true); }}>{inviteCopied ? "コピーしました" : "コードをコピー"}</button></div></section>}<section className="settings-card demo-person-card"><div><small>展示用の利用者切り替え</small><h2>現在：{personName(person)}</h2><p>家族それぞれの見え方とリアクションを確認できます。</p></div><button onClick={() => { setPerson(person === "tomoko" ? "kenta" : "tomoko"); setInviteCopied(false); }}><Icon name="user" size={19} />{person === "tomoko" ? "健太に切り替える" : "智子に切り替える"}</button></section><section className="settings-card"><h2>新しいグループを作る</h2><p>家族にわかりやすい名前を入力してください。</p><label className="field-label">グループ名<input value={groupName} onChange={(event) => setGroupName(event.target.value)} placeholder="例：山岡家の麺仲間" /></label><button className="primary-button full-button" disabled={!groupName.trim()} onClick={() => { setGroup({ name: groupName.trim(), code: `HIYORI-${String(Date.now()).slice(-4)}`, joined: true }); setGroupName(""); setInviteCopied(false); }}>この名前で作成する</button></section><section className="settings-card"><h2>招待コードで参加する</h2><p>家族から届いたコードを入力してください。</p><label className="field-label">招待コード<input value={inviteCode} onChange={(event) => setInviteCode(event.target.value.toUpperCase())} placeholder="HIYORI-0000" /></label><button className="outline-button" disabled={!inviteCode.trim()} onClick={() => { setGroup({ name: "招待された家族の麺仲間", code: inviteCode.trim(), joined: true }); setInviteCode(""); setInviteCopied(false); }}>このグループに参加する</button></section></main></>;
+  const GroupScreen = () => <><Header title="グループ設定" family /><main className="content family-settings"><div className="page-intro"><small>家族とつながる</small><h1>グループ設定</h1><p>体験用です。コードは照合されず、投稿はグループ間で共通です。</p></div>{group.joined && <section className="settings-card active-group-card"><div className="settings-card-heading"><Icon name="family" size={26} /><div><small>現在のグループ</small><h2>{group.name}</h2><p>参加メンバー　智子・健太</p></div></div><div className="invite-code-row"><div><small>招待コード</small><code>{group.code}</code></div><button onClick={() => { navigator.clipboard?.writeText(group.code); setInviteCopied(true); }}>{inviteCopied ? "コピーしました" : "コードをコピー"}</button></div></section>}<section className="settings-card demo-person-card"><div><small>デモ用の利用者切り替え</small><h2>現在：{personName(person)}</h2><p>家族それぞれの見え方とリアクションを確認できます。</p></div><button onClick={() => { setPerson(person === "tomoko" ? "kenta" : "tomoko"); setInviteCopied(false); }}><Icon name="user" size={19} />{person === "tomoko" ? "健太に切り替える" : "智子に切り替える"}</button></section><section className="settings-card"><h2>新しいグループを作る</h2><p>家族にわかりやすい名前を入力してください。</p><label className="field-label">グループ名<input value={groupName} onChange={(event) => setGroupName(event.target.value)} placeholder="例：山岡家の麺仲間" /></label><button className="primary-button full-button" disabled={!groupName.trim()} onClick={() => { setGroup({ name: groupName.trim(), code: `HIYORI-${String(Date.now()).slice(-4)}`, joined: true }); setGroupName(""); setInviteCopied(false); }}>この名前で作成する</button></section><section className="settings-card"><h2>招待コードで参加する</h2><p>家族から届いたコードを入力してください。</p><label className="field-label">招待コード<input value={inviteCode} onChange={(event) => setInviteCode(event.target.value.toUpperCase())} placeholder="HIYORI-0000" /></label><button className="outline-button" disabled={!inviteCode.trim()} onClick={() => { setGroup({ name: "招待された家族の麺仲間", code: inviteCode.trim(), joined: true }); setInviteCode(""); setInviteCopied(false); }}>このグループに参加する</button></section></main></>;
 
   const SharePrompt = () => {
     if (!pendingShare) return null;
@@ -2035,7 +2040,7 @@ export default function App() {
         <h2 id="rank-title">修行ランクを上げよう</h2>
         <p>{levels[requiredRank].name}のお題は「{ranks[requiredRank]}」になると挑戦できます。</p>
         <p>あと<strong>{thresholds[requiredRank] - xp} XP</strong>。別のお題を試すか、自己ベストを更新しましょう。</p>
-        {inLesson && <p>展示体験のランクは通常モードには引き継がれません。</p>}
+        {inLesson && <p>デモのランクは通常モードには引き継がれません。</p>}
         <button className="primary-button full-button" onClick={() => { setDifficulty(levels[rankIndex]?.name ?? "初級"); rankRef.current?.close(); }}>{levels[rankIndex]?.name}のお題を選ぶ</button>
         <button className="museum-end" onClick={() => rankRef.current?.close()}>閉じる</button>
       </section>

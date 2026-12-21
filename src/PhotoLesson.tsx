@@ -118,7 +118,7 @@ export function PhotoLesson({ dish, portrait, master, round, previous, submit, b
         submit(image, result);
       }
     } catch {
-      setError("見本と比較できませんでした。別の写真か展示写真で試してください。");
+      setError("見本と比較できませんでした。別の写真かサンプル写真で試してください。");
     } finally {
       setBusy(false);
     }
@@ -136,7 +136,7 @@ export function PhotoLesson({ dish, portrait, master, round, previous, submit, b
         <circle cx={selected.width / 2} cy={selected.height / 2} r={Math.min(selected.width, selected.height) * sampleRadius}
           fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
       </svg>}
-      <figcaption>{selected ? own ? "あなたの写真" : "展示写真"
+      <figcaption>{selected ? own ? "あなたの写真" : "サンプル写真"
         : previous ? "前の一杯 ・ " + previous.result.score + "点" : "お手本"}</figcaption>
       {!selected && !previous && <p>{dish.soup}スープ ・ {dish.ingredients.slice(1).join(" ・ ")}</p>}
     </figure>
@@ -145,7 +145,7 @@ export function PhotoLesson({ dish, portrait, master, round, previous, submit, b
     {selected ? <>
       <p className="photo-note" aria-live="polite">{own
         ? "白い円の中の色や明暗を見本と比べます。具材や味は判定しません。"
-        : "展示写真に合わせた師匠の講評例が表示されます。"}</p>
+        : "サンプル写真に合わせた講評例を表示します。"}</p>
       {changedMethod && <p className="photo-reminder">採点の基準が変わるので、1杯目から比べます。</p>}
       <ActionTip when={!busy && !error}>{own ? "この写真でよければ提出" : "この一杯を師匠に見せよう"}</ActionTip>
       <button className="primary-button full-button" disabled={busy} onClick={send}>
@@ -165,11 +165,11 @@ export function PhotoLesson({ dish, portrait, master, round, previous, submit, b
             <rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8" cy="8" r="1.5" /><path d="m4 18 5-5 3 3 5-6 4 5" /></svg>写真を選ぶ</button>
       </div>
       <p className="photo-note" role="status">{busy ? "写真を読み込み中…" : "端末内で比較。写真は送信・保存しません。"}</p>
-      <ActionTip when={!busy && previous?.result.source !== "upload"}>{firstSample ? "写真がなければここをタップ" : "次は仕上げた一杯で挑戦"}</ActionTip>
+      <ActionTip when={!busy && previous?.result.source !== "upload"}>{firstSample ? "まずは具材をのせる前の一杯" : "助言を生かした一杯で再挑戦"}</ActionTip>
       <button className="photo-example" disabled={busy} onClick={() => { setError(""); select(example); pulse(); }}>
         <img src={example.image} alt="" />
-        <span><small>{firstSample ? "麺とスープの一杯" : "具材をのせた一杯"}</small>
-          <strong>{firstSample ? "展示写真を使う" : "仕上げた展示写真を使う"}</strong></span><span aria-hidden="true">›</span>
+        <span><small>{firstSample ? "サンプル・麺とスープだけ" : "サンプル・具材をのせた一杯"}</small>
+          <strong>{firstSample ? "1杯目の写真を使う" : "仕上げた写真を使う"}</strong></span><span aria-hidden="true">›</span>
       </button>
       {!previous && <button className="photo-alternate" disabled={busy} onClick={board}>画面で盛り付けを試す</button>}
     </>}

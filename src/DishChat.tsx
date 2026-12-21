@@ -54,7 +54,7 @@ export function DishChat({ person, owner, messages, send, switchUser, remove, gu
     <div className="chat-heading"><h2><ChatIcon />チャット</h2>
       {switchUser
         ? <button onClick={switchUser} disabled={!!value.trim()}>{personName(otherPerson(person))}に切り替え</button>
-        : <span>展示用・返信は見本</span>}
+        : <span>デモ・返信は見本</span>}
     </div>
     <div className="chat-log" role="log" aria-label="メッセージ" ref={log}>
       {!guided && !messages.length && <p className="chat-empty">{owner ? "この投稿への感想に返信できます。" : "ひと言で感想を伝えよう。"}</p>}

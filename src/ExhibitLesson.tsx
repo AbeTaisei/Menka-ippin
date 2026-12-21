@@ -36,10 +36,10 @@ export function ExhibitLesson({ dish, portrait, master, result, first, photo, xp
   return <main className={byPhoto ? "lesson-round photo-result" : "lesson-round"} data-passed={complete}>
     {byPhoto ? <div className="photo-heading">
       <h1>{dish.shortTitle} ・ {first.count}杯目</h1>
-      <small>{personal ? "写真の参考点" : "展示写真の講評例"}</small>
+      <small>{personal ? "写真の参考点" : "サンプルの講評例"}</small>
     </div> : <h1>{dish.shortTitle} ・ {first.count}杯目の採点</h1>}
     {byPhoto && !personal && !comparing ? <figure className="photo-summary">
-      <img src={photo} alt="提出した展示写真" />
+      <img src={photo} alt="提出したサンプル写真" />
       <figcaption>師匠の採点<span><strong>{result.score}</strong> <b>点</b></span>
         <span className="point-meter" aria-hidden="true"><i style={{ width: result.score + "%" }} /></span>
       </figcaption>
@@ -56,7 +56,7 @@ export function ExhibitLesson({ dish, portrait, master, result, first, photo, xp
       </figure>
     </div>}
     <div className="lesson-gain">
-      {comparing ? <strong>初回比 {gain > 0 ? "＋" : gain === 0 ? "±" : ""}{gain}点</strong> : <span>{byPhoto ? "100点満点" : "展示の満点 90点"}</span>}
+      {comparing ? <strong>初回比 {gain > 0 ? "＋" : gain === 0 ? "±" : ""}{gain}点</strong> : <span>{byPhoto ? "100点満点" : "デモの満点 90点"}</span>}
       <span>＋{result.xp} XP ・ 計 {xp} XP</span>
     </div>
     <section className="lesson-coach">
@@ -72,7 +72,7 @@ export function ExhibitLesson({ dish, portrait, master, result, first, photo, xp
     {byPhoto ? <section className="scoring-reasons">
       <h2>採点の理由</h2>
       <p>{personal ? "中央の色と明暗を見本と比較した参考点です。具材・スープの種類や味は判定しません。"
-        : "展示写真ごとに用意した採点と講評の例です。具材の自動判定は行いません。"}</p>
+        : "サンプル写真ごとに用意した採点と講評の例です。具材の自動判定は行いません。"}</p>
       <dl>{result.marks.map(({ label, points, max, reason }) =>
         <div key={label} data-missed={points < max * .8}>
           <dt>{label}<b>{points} / {max}点</b>

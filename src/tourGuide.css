@@ -146,7 +146,19 @@
 .guided .ink-tray:has(.action-tip) > p { display:none; }
 .dish-chat:has(.action-tip) .chat-log:empty { padding:0; }
 .ink-tray .action-tip { margin-bottom:12px; }
-.tour-recap { display:grid; margin:0; padding:0; list-style:none; border:1px solid #decbb2; border-radius:14px; background:#fffdf8; }
+.demo-recap {
+  display:grid; align-content:center; text-align:center; gap:clamp(14px,3.4dvh,32px);
+  min-height:calc(100dvh - var(--frame) - 112px - env(safe-area-inset-bottom));
+}
+.demo-recap .recap-name h1 {
+  font:700 clamp(32px,5.7dvh,46px)/1.4 "Kaisei Decol",serif;
+  letter-spacing:.13em; text-indent:.13em; color:var(--wine);
+}
+.demo-recap .recap-name p { font-size:clamp(15px,4.2vw,18px); margin-top:4px; font-weight:600; }
+.demo-recap .recap-message { font:700 clamp(17px,5vw,21px)/1.6 "Kaisei Decol",serif; color:var(--wine); }
+.demo-recap .photo-note { font-size:13px; }
+.demo-recap .museum-end { text-decoration:underline; text-underline-offset:.25em; }
+.tour-recap { text-align:left; display:grid; margin:0; padding:0; list-style:none; border:1px solid #decbb2; border-radius:14px; background:#fffdf8; }
 .tour-recap li { display:flex; align-items:center; gap:12px; padding:12px; }
 .tour-recap li + li { border-top:1px solid #e4d4bd; }
 .tour-recap li::after {
