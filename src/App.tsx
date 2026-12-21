@@ -342,7 +342,7 @@ export default function App() {
   const [shareUpdatePrompt, setShareUpdatePrompt] = useState(false);
   const [historyDetailId, setHistoryDetailId] = useState("");
   const [pendingShare, setPendingShare] = useState<PendingShare>(null);
-  const [group, setGroup] = useState<FamilyGroup>({ name: "山岡家の麺仲間", code: "MENKA-4721", joined: true });
+  const [group, setGroup] = useState<FamilyGroup>({ name: "山岡家の麺仲間", code: "HIYORI-4721", joined: true });
   const [groupName, setGroupName] = useState("");
   const [inviteCode, setInviteCode] = useState("");
   const [inviteCopied, setInviteCopied] = useState(false);
@@ -382,7 +382,7 @@ export default function App() {
         setSupremeTrials((data.supremeTrials ?? []).map(mergeIngredients));
         setNextSupremeIdeas(data.nextSupremeIdeas ?? []);
         setRememberedTips(data.rememberedTips ?? []);
-        setGroup(data.group ?? { name: "山岡家の麺仲間", code: "MENKA-4721", joined: true });
+        setGroup(data.group ?? { name: "山岡家の麺仲間", code: "HIYORI-4721", joined: true });
       }
     } catch {
       // The prototype can still start from its exhibition data.
@@ -1236,7 +1236,7 @@ export default function App() {
 
   const Purpose = () => <main className="app-purpose" aria-labelledby="purpose-heading">
     <div className="purpose-copy">
-      <small>麺花一品とは</small>
+      <small>麵日和とは</small>
       <h1 id="purpose-heading">作る楽しみが、<br />家族の会話に。</h1>
     </div>
     <figure className="purpose-story">
@@ -1257,7 +1257,7 @@ export default function App() {
 
   const Overview = () => <main className="tour-overview">
     <header>
-      <small>麺花一品</small>
+      <small>麵日和</small>
       <h1>展示体験の流れ</h1>
       <p>写真がなくても体験できます。</p>
     </header>
@@ -1283,7 +1283,7 @@ export default function App() {
 
   const Title = () => <main className="cover">
     <div className="cover-art"><img src="images/sudachi-ramen.png" alt="" /><span aria-hidden="true"><i/><i/><i/></span></div>
-    <div><h1>麺花一品</h1><small>めんかいっぴん</small>
+    <div><h1>麵日和</h1><small>めんびより</small>
       <p><strong>50代から、いつもの一杯を趣味に。</strong></p>
     </div>
     <div className="museum-entry"><button className="primary-button" onClick={() => { setShowTips(true); setLessonMode("photo"); setFirstGrade(undefined); setDemoDraft(emptyTrainingDraft); setDemoLevel("初級"); setDemoAttempts([]); setChosenCup(null); setDemoMessages({}); setDemoPostId(""); setMarks([]); setShared([]); setScreen("purpose"); }}>アプリを体験する <span aria-hidden="true">→</span></button><button className="museum-end" onClick={openSolo}>通常モードで自由に見る</button></div>
@@ -1291,7 +1291,7 @@ export default function App() {
 
   const SoloHome = () => (
     <main className="welcome">
-      <header><button className="brand" aria-label="タイトルへ戻る" onClick={() => setScreen("title")}><strong>麺花一品</strong></button><button onClick={startTutorial}>使い方</button></header>
+      <header><button className="brand" aria-label="タイトルへ戻る" onClick={() => setScreen("title")}><strong>麵日和</strong></button><button onClick={startTutorial}>使い方</button></header>
       <h1>一杯ずつ、好きな味へ</h1>
       <p>下のタブや左右のスワイプで移動できます。</p>
       <button className="start-record" ref={node => { tutorialTargets.current[0] = node; }}
@@ -1986,7 +1986,7 @@ export default function App() {
     </>;
   };
 
-  const GroupScreen = () => <><Header title="グループ設定" family /><main className="content family-settings"><div className="page-intro"><small>家族とつながる</small><h1>グループ設定</h1><p>体験用です。コードは照合されず、投稿はグループ間で共通です。</p></div>{group.joined && <section className="settings-card active-group-card"><div className="settings-card-heading"><Icon name="family" size={26} /><div><small>現在のグループ</small><h2>{group.name}</h2><p>参加メンバー　智子・健太</p></div></div><div className="invite-code-row"><div><small>招待コード</small><code>{group.code}</code></div><button onClick={() => { navigator.clipboard?.writeText(group.code); setInviteCopied(true); }}>{inviteCopied ? "コピーしました" : "コードをコピー"}</button></div></section>}<section className="settings-card demo-person-card"><div><small>展示用の利用者切り替え</small><h2>現在：{personName(person)}</h2><p>家族それぞれの見え方とリアクションを確認できます。</p></div><button onClick={() => { setPerson(person === "tomoko" ? "kenta" : "tomoko"); setInviteCopied(false); }}><Icon name="user" size={19} />{person === "tomoko" ? "健太に切り替える" : "智子に切り替える"}</button></section><section className="settings-card"><h2>新しいグループを作る</h2><p>家族にわかりやすい名前を入力してください。</p><label className="field-label">グループ名<input value={groupName} onChange={(event) => setGroupName(event.target.value)} placeholder="例：山岡家の麺仲間" /></label><button className="primary-button full-button" disabled={!groupName.trim()} onClick={() => { setGroup({ name: groupName.trim(), code: `MENKA-${String(Date.now()).slice(-4)}`, joined: true }); setGroupName(""); setInviteCopied(false); }}>この名前で作成する</button></section><section className="settings-card"><h2>招待コードで参加する</h2><p>家族から届いたコードを入力してください。</p><label className="field-label">招待コード<input value={inviteCode} onChange={(event) => setInviteCode(event.target.value.toUpperCase())} placeholder="MENKA-0000" /></label><button className="outline-button" disabled={!inviteCode.trim()} onClick={() => { setGroup({ name: "招待された家族の麺仲間", code: inviteCode.trim(), joined: true }); setInviteCode(""); setInviteCopied(false); }}>このグループに参加する</button></section></main></>;
+  const GroupScreen = () => <><Header title="グループ設定" family /><main className="content family-settings"><div className="page-intro"><small>家族とつながる</small><h1>グループ設定</h1><p>体験用です。コードは照合されず、投稿はグループ間で共通です。</p></div>{group.joined && <section className="settings-card active-group-card"><div className="settings-card-heading"><Icon name="family" size={26} /><div><small>現在のグループ</small><h2>{group.name}</h2><p>参加メンバー　智子・健太</p></div></div><div className="invite-code-row"><div><small>招待コード</small><code>{group.code}</code></div><button onClick={() => { navigator.clipboard?.writeText(group.code); setInviteCopied(true); }}>{inviteCopied ? "コピーしました" : "コードをコピー"}</button></div></section>}<section className="settings-card demo-person-card"><div><small>展示用の利用者切り替え</small><h2>現在：{personName(person)}</h2><p>家族それぞれの見え方とリアクションを確認できます。</p></div><button onClick={() => { setPerson(person === "tomoko" ? "kenta" : "tomoko"); setInviteCopied(false); }}><Icon name="user" size={19} />{person === "tomoko" ? "健太に切り替える" : "智子に切り替える"}</button></section><section className="settings-card"><h2>新しいグループを作る</h2><p>家族にわかりやすい名前を入力してください。</p><label className="field-label">グループ名<input value={groupName} onChange={(event) => setGroupName(event.target.value)} placeholder="例：山岡家の麺仲間" /></label><button className="primary-button full-button" disabled={!groupName.trim()} onClick={() => { setGroup({ name: groupName.trim(), code: `HIYORI-${String(Date.now()).slice(-4)}`, joined: true }); setGroupName(""); setInviteCopied(false); }}>この名前で作成する</button></section><section className="settings-card"><h2>招待コードで参加する</h2><p>家族から届いたコードを入力してください。</p><label className="field-label">招待コード<input value={inviteCode} onChange={(event) => setInviteCode(event.target.value.toUpperCase())} placeholder="HIYORI-0000" /></label><button className="outline-button" disabled={!inviteCode.trim()} onClick={() => { setGroup({ name: "招待された家族の麺仲間", code: inviteCode.trim(), joined: true }); setInviteCode(""); setInviteCopied(false); }}>このグループに参加する</button></section></main></>;
 
   const SharePrompt = () => {
     if (!pendingShare) return null;

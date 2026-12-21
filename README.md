@@ -1,4 +1,4 @@
-# 麺花一品
+# 麵日和（めんびより）
 
 ラーメン作りを趣味として続けるための、スマートフォン向けWebアプリです。日々の一杯の記録、師匠との修行、自分の理想の一杯づくりを楽しめます。将来的には家族と記録を共有できるサービスを目指しています。
 
@@ -65,10 +65,10 @@ npx tsc --noEmit
 
 ## 展示用の公開
 
-「アプリを体験する」→「麺花一品とは」→「体験の流れを見る」→「第一章をはじめる」の順に進みます。展示写真を使えば、撮影せずに修行・試作・共有を体験できます。
+「アプリを体験する」→「麵日和とは」→「体験の流れを見る」→「第一章をはじめる」の順に進みます。展示写真を使えば、撮影せずに修行・試作・共有を体験できます。
 
 https://abetaisei.github.io/Menka-ippin/ （GitHub Pages、main の docs）。更新時は npm run build:pages を実行し、生成した docs も変更と一緒にコミットして main に反映します。URL が変わらなければ QR は再利用できます。
 
-[展示・印刷用QRコード（SVG）](./menka-pages-qr.svg)
+[掲示用ポスター（A4 PDF）](./exhibition/Menbiyori-A4.pdf) ・ [共有用ポスター（PNG）](./exhibition/Menbiyori-poster.png) ・ [QRコード（PNG）](./exhibition/Menbiyori-QR.png) ・ [QRコード（SVG）](./menka-pages-qr.svg)
 
-![麺花一品の公開ページを開くQRコード](./menka-pages-qr.svg)
+![麵日和の公開ページを開くQRコード](./menka-pages-qr.svg)

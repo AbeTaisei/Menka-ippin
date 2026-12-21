@@ -1,9 +1,9 @@
 ---
 name: menka-ippin-development
-description: Use for all development, investigation, setup, and release-preparation tasks in the 麺花一品 repository. Keep the project status accurate and explain why and what before requesting approval or user action.
+description: Use for all development, investigation, setup, and release-preparation tasks in the 麵日和 repository. Keep the project status accurate and explain why and what before requesting approval or user action.
 ---
 
-# 麺花一品 開発ワークフロー
+# 麵日和 開発ワークフロー
 
 このSkillは、このリポジトリでの調査・実装・セットアップ・公開準備に毎回適用する。
 
