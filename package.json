@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:pages": "vite build --base=/Menka-ippin/ --outDir docs && node -e \"require('fs').writeFileSync('docs/.nojekyll', '')\"",
+    "build:pages": "vite build --base=/Menka-ippin/presentation/ --outDir docs && node -e \"require('fs').writeFileSync('docs/.nojekyll', '')\"",
     "preview": "vite preview",
     "format": "oxfmt"
   },

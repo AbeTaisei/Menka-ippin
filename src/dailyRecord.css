@@ -1,0 +1,48 @@
+.daily-record { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.daily-record h1,.daily-record h2 { margin:0; font:700 21px/1.45 "Kaisei Decol",serif; text-align:center; }
+.daily-record figure { margin:0; position:relative; }
+.daily-record figure img { width:100%; height:clamp(130px,25dvh,244px); object-fit:cover; border-radius:14px; }
+.daily-record figcaption { position:absolute; right:10px; bottom:10px; background:#315836; color:white; padding:5px 12px; border-radius:30px; font-weight:700; }
+.daily-record article { background:#fbefdb; border-left:3px solid #ac7739; padding:10px 12px; overflow-wrap:anywhere; }
+.daily-record article h2 { text-align:left; font-size:19px; }
+.daily-record article p { margin-top:4px; font-size:15px; }
+.phone .daily-record .field-label { margin:0; }
+.daily-record .field-label small { font-weight:500; }
+.daily-record .field-label input { display:block; min-height:44px; margin-top:4px; padding:6px 10px; width:100%; font-size:16px; color:var(--ink); background:#fffdfa; border:1px solid #cbb293; border-radius:9px; }
+.daily-note { padding:6px 8px; min-height:44px; color:var(--wine); background:#faebd4; border-radius:9px; font-weight:600; font-size:14px; }
+.daily-note[aria-pressed=true] { color:#305638; background:#e4efd9; }
+.daily-record .photo-note { text-align:center; margin:0; }
+.daily-record .outline-button:disabled { border-color:#558455; color:#315836; }
+.phone .tour-overview ol { --art-size:clamp(56px,9dvh,78px); --row-pad:clamp(6px,1.15dvh,13px); }
+.phone .tour-overview { gap:clamp(7px,1.5dvh,16px); padding-top:12px; }
+.phone .tour-overview li { column-gap:14px; }
+.phone .purpose-copy h1 { font-size:clamp(23px,7vw,32px); }
+.phone .demo-recap { gap:clamp(10px,2.5dvh,24px); }
+.phone .tour-recap li { padding:9px; }
+@media(max-height:760px), (min-width:500px) and (max-height:810px) {
+  .phone .guided:has(.daily-record) { gap:6px; }
+  .daily-record { gap:7px; }
+  .daily-record figure img { height:20dvh; }
+  .phone .demo-recap { gap:9px; }
+  .phone .tour-recap li { padding:6px; }
+  .phone .tour-overview ol { --art-size:55px; --row-pad:6px; }
+  .phone .tour-overview .tour-note { padding-bottom:6px; }
+}
+@media(min-width:500px) and (max-height:740px) {
+  .daily-record figure img { height:17dvh; }
+}
+@media(max-height:665px) {
+  .phone .tour-overview header small { display:none; }
+}
+@media(max-height:620px) {
+  .daily-record { gap:5px; }
+  .daily-record figure img { height:15dvh; }
+  .daily-record h1 { font-size:18px; }
+  .phone .tour-overview header p { display:none; }
+  .phone .tour-overview li small { float:left; margin:3px 7px 0 0; }
+  .phone .tour-overview li h2 { font-size:16px; }
+  .phone .tour-overview li p { font-size:13px; }
+  .phone .tour-recap li { gap:6px; }
+  .phone .demo-recap .recap-name h1 { font-size:28px; }
+  .phone .tour-recap img,.phone .tour-recap .chapter-icon { width:42px; }
+}

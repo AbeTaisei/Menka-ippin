@@ -242,6 +242,7 @@ export function BowlBuilder({ dish, round, value, change, stage, go, submit }: B
       </button>)}
     </div>
     {stage === 0 && <>
+      <p className="master-request">{dish.message}</p>
       <ActionTip when={!soup}>スープを一つ選ぼう</ActionTip>
       <h2 className="soup-label">どのスープで作る？</h2>
       <div className="soup-tray">{menu.map(item => <button key={item} aria-pressed={soup === item}

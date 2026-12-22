@@ -1,0 +1,34 @@
+body:has(.share-complete[open]) { overflow:hidden; }
+.share-complete {
+  margin:auto; width:min(356px,calc(100% - 32px)); max-height:90dvh; overflow:auto;
+  padding:24px 20px 20px; background:#fffaf1; color:var(--ink); text-align:center;
+  border:1px solid #d5b680; border-radius:22px; box-shadow:0 14px 44px #21120b55;
+}
+.share-complete::backdrop { background:#28140dc2; }
+.sent-art { isolation:isolate; position:relative; display:flex; justify-content:center; margin:9px auto 27px; width:fit-content; }
+.sent-print {
+  --tilt:-5deg; --offset:22px; transform:rotate(var(--tilt)); transform-origin:50% 85%;
+  background:white; border:1px solid #e6d8bb; padding:6px 6px 16px; aspect-ratio:1;
+  width:clamp(106px,20dvh,142px); border-radius:4px; box-shadow:0 5px 14px #432b1e36;
+  display:grid; place-items:center; overflow:hidden; overflow-wrap:anywhere;
+}
+.sent-print:has(+ .sent-print) { --tilt:-10deg; }
+.sent-print + .sent-print { --tilt:8deg; --offset:-22px; margin-left:-32px; animation-delay:110ms; }
+.sent-print img { width:100%; height:100%; min-height:0; object-fit:cover; }
+.sent-check { position:absolute; z-index:1; width:56px; right:-13px; bottom:-15px; filter:drop-shadow(0 3px 3px #30241333); }
+.share-complete h2 { margin:0 0 8px; font:700 22px/1.5 "Kaisei Decol",serif; color:var(--wine); }
+.share-complete #sent-cups p { margin:2px 0; font-weight:700; font-size:16px; overflow-wrap:anywhere; }
+.share-complete #sent-info { color:#6b533a; font-size:13px; line-height:1.6; margin:12px 0 18px; }
+.share-complete .primary-button { width:100%; }
+@media(prefers-reduced-motion:no-preference) {
+  .share-complete[open]::backdrop { animation:share-dim .2s ease-out; }
+  .share-complete[open] { animation:share-arrive .24s ease-out; }
+  .sent-print { animation:share-photo .52s cubic-bezier(.22,.8,.33,1.2) both; }
+  .sent-check { animation:share-seal .39s .42s ease-out both; }
+  .sent-check path { stroke-dasharray:1; animation:share-tick .28s .59s ease-out both; }
+}
+@keyframes share-dim { from { opacity:0; } }
+@keyframes share-arrive { from { opacity:0; transform:translateY(18px); } }
+@keyframes share-photo { from { opacity:0; transform:translate(var(--offset),40px) rotate(0) scale(.72); } }
+@keyframes share-seal { 0% { opacity:0; transform:scale(.1); } 60% { opacity:1; transform:scale(1.18); } }
+@keyframes share-tick { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }

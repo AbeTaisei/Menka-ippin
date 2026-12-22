@@ -1,9 +1,25 @@
 .photo-lesson { display:grid; gap:clamp(10px,1.55dvh,16px); }
+.phone .master-request { position:relative; margin:0; padding:8px 13px; background:#fff0d2; border:1px solid #dfb979; border-radius:12px; color:#542f18; text-align:left; font-size:15px; font-weight:600; line-height:1.55; }
+.master-request::before { content:""; position:absolute; left:24px; top:-6px; width:10px; height:10px; border:solid #dfb979; border-width:1px 0 0 1px; background:#fff0d2; transform:rotate(45deg); }
+.phone .photo-lesson .photo-frame img { height:clamp(115px,calc(30dvh - 54px),270px); }
+@media(max-height:680px) {
+  .phone .master-request { font-size:14px; padding:6px 10px; }
+  .phone .photo-lesson { gap:7px; }
+}
 .photo-brief { display:flex; align-items:center; gap:12px; }
 .photo-brief .master-art.small { width:58px; height:58px; flex-shrink:0; }
 .photo-brief small, .photo-heading small { color:var(--wine); font-size:13px; font-weight:700; }
 .phone .photo-result .photo-heading h1 { font-size:clamp(17px,5vw,20px); }
 .phone .photo-brief h1 { font-size:clamp(19px,5.3vw,23px); margin-top:2px; }
+.photo-brief h1 span { display:inline-block; margin-left:4px; font:600 14px "Noto Sans JP",sans-serif; color:var(--wine); white-space:nowrap; }
+.phone .photo-result .lesson-coach .point-changes {
+  display:flex; gap:0 7px; flex-wrap:wrap; font-size:13px; color:var(--wine); font-weight:700; margin-top:4px;
+}
+.point-changes span { white-space:nowrap; }
+.photo-result .lesson-gain { gap:4px; flex-wrap:wrap; }
+.photo-result .lesson-gain .pass-seal {
+  position:static; width:44px; height:29px; font-size:15px; border-radius:6px; rotate:-7deg;
+}
 .photo-frame { position:relative; overflow:hidden; isolation:isolate; border-radius:17px; background:#36251a; }
 .photo-frame img { width:100%; height:clamp(160px,30dvh,310px); object-fit:cover; }
 .photo-frame[data-personal=true] img, .lesson-pair .personal-photo img { object-fit:contain; background:#30231d; }
@@ -17,6 +33,8 @@
 .photo-inputs svg { flex-shrink:0; }
 .phone .photo-note { color:#66513e; font-size:13px; line-height:1.55; }
 .photo-example { display:flex; gap:12px; align-items:center; padding:9px; text-align:left; color:var(--wine); border:1px solid #d8b779; border-radius:14px; background:#fbf0d9; }
+.photo-lesson[data-sample=true] .photo-example { border:2px solid var(--wine); background:var(--wine); color:#fff; }
+.photo-lesson[data-sample=true] .photo-example small { color:#ffedce; }
 .photo-example img { width:68px; height:62px; border-radius:9px; object-fit:cover; }
 .photo-example span:first-of-type { flex:1; }
 .photo-example small,.photo-example strong { display:block; }
@@ -47,6 +65,15 @@
   .phone .photo-inputs button { font-size:15px; gap:4px; min-height:45px; }
   .phone .photo-example strong { font-size:15px; }
   .phone .photo-reminder { padding:5px 8px; font-size:13px; }
+}
+@media(max-height:620px) {
+  .phone .photo-result .lesson-pair img { height:clamp(92px,19dvh,118px); }
+  .phone .photo-result .lesson-pair figcaption { min-height:34px; padding-block:3px; }
+  .phone .photo-result .lesson-coach { padding:6px; gap:6px; }
+  .phone .photo-result .lesson-coach .master-art { width:46px; height:46px; }
+  .phone .photo-result .lesson-coach p { line-height:1.42; }
+  .phone .photo-result .lesson-coach .point-changes { margin-top:2px; }
+  .phone .photo-result .builder-actions { gap:7px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .photo-frame[data-selected=true] img, .photo-summary strong { animation:reveal .24s ease-out; }

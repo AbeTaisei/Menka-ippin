@@ -1,0 +1,116 @@
+@media(prefers-reduced-motion:no-preference) {
+  .trial-plan,.signature-bowl,.bowl-picker,.signature-share { animation:pick-reveal .22s ease-out; }
+}
+@keyframes pick-reveal { from { opacity:.35; transform:translateY(6px); } }
+.bowl-picker,.trial-plan,.signature-bowl,.signature-share { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+:is(.bowl-picker,.trial-plan,.signature-bowl,.signature-share) h1 { text-align:center; font:700 clamp(20px,5.6vw,24px)/1.5 "Kaisei Decol",serif; margin:0; }
+.guided :is(.bowl-picker,.signature-bowl) .workshop-later { margin:0; }
+.bowl-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px; }
+.bowl-menu button {
+  display:flex; flex-direction:column; align-items:stretch; text-align:left; background:#fffaf1; min-width:0;
+  border-radius:13px; border:1px solid #d5b98e; overflow:hidden; padding:0; box-shadow:0 3px #dec9a9;
+}
+.bowl-menu button:is(:hover,:focus-visible) { border-color:var(--wine); background:#ffefe1; }
+.bowl-menu button:active { transform:translateY(2px); box-shadow:0 1px #b48860; }
+.bowl-menu img { width:100%; height:clamp(90px,14dvh,148px); object-fit:cover; }
+.bowl-menu strong { padding:8px 6px 1px; color:var(--wine); font-size:clamp(13px,3.9vw,16px); line-height:1.45; }
+.bowl-menu span { font-size:clamp(12px,3.25vw,14px); line-height:1.5; color:#5a442f; padding:1px 6px 8px; }
+.bowl-picker .pick-photo { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:4px; }
+.pick-lesson { color:var(--wine); min-height:44px; font-size:14px; font-weight:600; text-align:center; }
+.bowl-picker [role=alert] { color:var(--wine); }
+.base-recipe,.technique-card > div,.technique-card button,.signature-share label {
+  display:flex; align-items:center; gap:12px;
+}
+.base-recipe { border-bottom:1px solid #e6d0ae; padding-bottom:12px; }
+.base-recipe img { width:29%; height:clamp(74px,12dvh,114px); border-radius:12px; object-fit:cover; }
+.base-recipe > div,.technique-card label { display:grid; gap:3px; min-width:0; }
+.base-recipe strong,.signature-share strong { font:700 20px/1.4 "Kaisei Decol",serif; overflow-wrap:anywhere; }
+.base-recipe small,.signature-share small { color:var(--wine); font-size:13px; display:block; }
+.base-recipe span { font-size:14px; }
+.phone :is(.base-recipe,.signature-bowl) .field-label { margin:0; }
+.phone :is(.base-recipe,.signature-bowl) input,.compare-choice select,.technique-card select {
+  display:block; width:100%; min-width:0; min-height:44px; margin-top:4px; padding:7px 10px; color:var(--ink);
+  font-size:16px; font-weight:500; border:1px solid #cbb293; border-radius:9px; background:#fffefa;
+}
+.technique-card { border:1px solid #d7ad70; background:#f8e9ce; border-radius:14px; box-shadow:0 3px #d7b083; }
+.technique-card > div { padding:6px 12px; gap:8px; color:#674522; font-weight:700; font-size:14px; }
+.technique-card > div img { width:39px; border-radius:50%; }
+.technique-card label { flex:1; }
+.technique-card button {
+  width:100%; padding:10px 14px; text-align:left; background:#fffaf2; border-radius:0 0 14px 14px; font-size:15px;
+}
+.technique-card button img { width:26%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
+.technique-card button strong { display:block; font-size:17px; color:var(--wine); margin-bottom:4px; }
+.technique-card button b { color:var(--wine); margin-left:auto; font-size:24px; }
+.technique-card button:is(:hover,:focus-visible),.signature-reasons button:is(:hover,:focus-visible) { background:#ffeecf; }
+.trial-plan button:disabled { opacity:.55; }
+.trial-plan .workshop-ideas:has(button:only-child) { grid-template-columns:1fr; }
+.trial-plan .workshop-ideas button:only-child { flex-direction:row; gap:12px; align-items:center; min-height:56px; }
+.trial-plan .workshop-ideas button:only-child > * { padding:6px 0; }
+.compare-choice { display:flex; align-items:center; gap:8px; font-size:14px; }
+.compare-choice select { flex:1; margin:0; }
+:is(.signature-bowl,.signature-share) figure { position:relative; margin:0; }
+.signature-bowl figure img { width:100%; height:clamp(110px,21dvh,218px); object-fit:cover; border-radius:13px; }
+:is(.signature-bowl,.signature-share) figcaption { position:absolute; bottom:9px; left:9px; padding:4px 10px; background:#221708d9; color:white; border-radius:7px; font-size:13px; }
+.signature-bowl section h1 { font-size:clamp(16px,4.7vw,19px); margin:0 0 8px; text-align:left; }
+.signature-reasons { display:grid; gap:6px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:8px; }
+.signature-reasons button { border:1px solid #cdaa79; background:#fff6e5; border-radius:10px; color:#6f3020; padding:7px; font-size:14px; min-height:48px; overflow-wrap:anywhere; }
+.signature-options { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; }
+.signature-options details[open] { width:100%; }
+.signature-options .pick-lesson { text-decoration:underline; text-underline-offset:4px; }
+.phone .signature-bowl .signature-reasons button[aria-pressed=true] { color:#fff; background:var(--wine); }
+.signature-share article { border-radius:15px; border:1px solid #dbbc90; background:#fff7e9; overflow:hidden; box-shadow:0 3px #dec8a4; }
+.signature-share article img { width:100%; height:clamp(122px,26dvh,241px); object-fit:cover; }
+.signature-share article > div { padding:10px 14px; }
+.signature-share article p { margin:6px 0 0; font-size:16px; overflow-wrap:anywhere; }
+.signature-share .tour-ingredients { margin:2px 0 -8px; }
+.signature-share .tour-ingredients summary { padding:9px 0; }
+.phone .guided .thread-page .tour-ingredients { border-block:1px solid #e6d0ae; }
+.phone .tour-ingredients dd { overflow-wrap:anywhere; }
+.signature-share label { padding:9px 6px; cursor:pointer; font-size:15px; }
+.signature-share input { width:21px; height:21px; accent-color:var(--wine); }
+.signature-share label img { width:48px; height:48px; border-radius:8px; object-fit:cover; }
+.signature-share .photo-note { margin:0; text-align:center; }
+@media(max-height:740px), (max-width:360px) {
+  .phone .guided:has(.bowl-picker,.trial-plan,.signature-bowl,.signature-share) { gap:6px; }
+  .bowl-picker,.trial-plan,.signature-bowl,.signature-share { gap:7px; }
+  :is(.bowl-picker,.trial-plan,.signature-share) h1 { font-size:19px; }
+  .bowl-menu { gap:9px 7px; }
+  .bowl-menu img { height:clamp(74px,14dvh,102px); }
+  .bowl-menu strong { padding:5px 4px; }
+  .bowl-menu span { display:none; }
+  .base-recipe { padding-bottom:6px; }
+  .signature-bowl figure img { height:16dvh; }
+  .signature-share article img { height:20dvh; }
+  .signature-reasons button { padding:4px; font-size:13px; }
+  .tour-pair button > span { font-size:15px; padding-block:3px 7px; }
+}
+@media(min-height:741px) and (max-height:815px) {
+  .phone .guided:has(.bowl-picker,.trial-plan,.signature-bowl,.signature-share) { gap:7px; }
+  .bowl-picker,.trial-plan,.signature-bowl,.signature-share { gap:8px; }
+  .bowl-menu img { height:12dvh; }
+  .signature-bowl figure img { height:19dvh; }
+  .bowl-menu strong { padding-top:5px; }
+  .bowl-menu span { padding-bottom:5px; }
+}
+@media(max-height:620px) {
+  .bowl-picker,.trial-plan,.signature-bowl,.signature-share { gap:5px; }
+  .signature-bowl figure img { height:13dvh; }
+  .signature-bowl .field-label input { margin-top:3px; }
+  .signature-share label { padding:5px; }
+  .signature-share article img,.tour-pair img { height:16dvh; }
+  .technique-card button { gap:6px; font-size:14px; padding:6px; }
+  .technique-card button strong { font-size:15px; }
+  .technique-card > div img { width:32px; }
+  .phone .guided .tour-compare { gap:6px; }
+  .phone .tour-pair button > span { font-size:14px; padding-block:2px 5px; }
+  .phone .tour-pair img { height:15dvh; }
+  .phone .trial-plan .base-recipe img { height:62px; }
+  .phone .guided .signature-bowl .signature-options { margin-block:-4px; }
+  .phone .guided .signature-bowl .action-tip { margin-bottom:3px; }
+  .phone .guided .supreme-editor:has(.workshop-expand[aria-expanded=false]) { gap:4px; }
+  .phone .guided .supreme-editor .recipe-choices button { padding-inline:7px; }
+  .phone .guided .signature-share article img { height:15dvh; }
+  .phone .guided .signature-share .tour-ingredients { margin-top:0; }
+  .phone .guided .signature-share article > div { padding-block:6px; }
+}

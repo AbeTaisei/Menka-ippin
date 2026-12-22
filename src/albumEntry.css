@@ -1,0 +1,89 @@
+.journal-home .start-record img { height:clamp(94px,20dvh,200px); object-position:center 47%; }
+.phone .journal-home .start-record span { justify-content:center; gap:10px; font-size:18px; min-height:56px; }
+.journal-home h2 { font-size:14px; letter-spacing:.04em; color:#79533c; margin:6px 0 9px; }
+.phone .journal-home .home-album {
+  display:flex; align-items:center; text-align:left; gap:12px; margin:14px 0 10px; padding:11px 12px;
+  min-height:68px; border:1px solid #d5b792; border-radius:14px; background:#fff9ee; color:var(--wine);
+}
+.home-album > span { flex:1; min-width:0; }
+.home-album strong { display:block; font-size:16px; }
+.home-album small { display:block; color:#624d3e; font-size:13px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.home-album i { font:22px/1 sans-serif; }
+.home-album b { font-size:14px; }
+.home-album > :is(img,svg) { height:46px; width:50px; object-fit:cover; border-radius:9px; }
+.home-album svg { padding:10px; background:#f5e2cb; }
+.phone .journal-home .explore button span { color:var(--ink); }
+.phone .journal-home .explore button img { outline:none; }
+.phone .demo-recap .recap-home { width:100%; min-height:46px; margin:10px auto 4px; }
+.phone .demo-recap .photo-note { line-height:1.45; }
+.phone .guided .family-feed .family-feed-card > img { height:clamp(102px,15dvh,145px); }
+.phone .guided .family-feed .family-feed-card[data-mine=true] > img { height:clamp(80px,10dvh,112px); }
+.phone .guided .family-feed .family-feed-card .family-feed-reactions { min-height:39px; margin-top:5px; }
+@media(max-height:810px) {
+  .phone .guided .family-feed .family-feed-card { display:grid; grid-template-columns:29% minmax(0,1fr); }
+  .phone .guided .family-feed .family-feed-card[data-mine] > img { height:100%; max-height:220px; }
+  .phone .guided .family-feed .family-feed-card .family-feed-copy { padding:9px; }
+  .phone .guided .family-feed-card .family-feed-reactions { flex-wrap:wrap; }
+  .phone .guided .family-feed-card h2 { font-size:17px; }
+}
+.album-entry fieldset { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:11px; margin:0; padding:0; border:0; }
+.album-entry legend { padding:10px 0 9px; font:700 19px/1.45 "Kaisei Decol",serif; }
+.album-entry .quick-photo { height:clamp(118px,23dvh,224px); border-radius:13px; overflow:hidden; }
+.phone .album-entry .quick-photo button { font-size:14px; min-height:42px; padding:7px 14px; border-radius:9px; }
+.phone .album-entry .quick-photo-actions { margin-top:0; gap:10px; }
+.phone .album-entry .quick-photo-actions button {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px;
+  min-height:clamp(88px,14dvh,140px); padding:10px 3px; font-size:16px; font-weight:700; border-radius:14px;
+}
+.album-entry .quick-photo-actions svg { height:30px; width:30px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linejoin:round; }
+.phone .album-entry .sample-button { justify-self:center; font-size:14px; min-height:42px; }
+.phone .album-entry .field-label { margin:0; font-size:15px; }
+.phone .album-entry .field-label :is(input,textarea) { margin-top:4px; font-size:16px; min-height:46px; padding:10px; }
+.phone .album-entry .auto-date { margin:0; font-size:13px; line-height:1.5; }
+.phone .album-entry .full-button { width:100%; position:static; margin:0 0 10px; }
+.keep-photo { display:flex; gap:10px; cursor:pointer; color:#513322; font-size:15px; font-weight:700; align-items:center; }
+.keep-photo input { flex-shrink:0; width:22px; height:22px; accent-color:var(--wine); }
+.keep-photo small { display:block; color:#665246; font-size:13px; font-weight:400; }
+.entry-error,.quick-album [role=alert] { font-size:14px; color:var(--wine); }
+.phone .quick-album .quick-album-grid :is(p,small,span) { font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+.phone .quick-album .quick-album-grid strong { font-size:17px; overflow-wrap:anywhere; }
+.phone .quick-album .quick-album-grid button { border-radius:12px; overflow:hidden; }
+.phone .quick-album .quick-album-grid img { height:100%; min-height:130px; }
+.phone .quick-album .quick-album-grid .no-photo { font-size:14px; margin-top:0; }
+@media(max-height:755px), (min-width:500px) and (max-height:845px) {
+  .phone .journal-home header { min-height:46px; }
+  .phone .journal-home h1 { margin-top:6px; }
+  .phone .journal-home p { margin-bottom:8px; }
+  .phone .journal-home .start-record img { height:14dvh; }
+  .phone .journal-home .start-record span { min-height:48px; font-size:16px; }
+  .phone .journal-home .home-album { min-height:60px; padding:6px 10px; margin:10px 0 5px; }
+  .phone .journal-home .explore button { padding-block:6px; }
+  .phone .journal-home h2 { margin:4px 0 6px; }
+  .album-entry fieldset { gap:7px; }
+  .phone .album-entry .quick-photo { height:19dvh; }
+  .phone .demo-recap .tour-recap :is(img,.chapter-icon) { width:44px; }
+  .phone .demo-recap .recap-name h1 { font-size:29px; }
+  .recap-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px 16px; align-items:center; }
+  .recap-actions .photo-note { grid-column:1/-1; }
+  .phone .demo-recap .recap-home { margin:0; font-size:15px; }
+  .phone .demo-recap .recap-actions .museum-end { font-size:14px; }
+  .phone .app-purpose { gap:16px; }
+  .phone .tour-overview { gap:7px; }
+}
+@media(max-height:645px) {
+  .phone .journal-home .start-record img { height:12dvh; }
+  .phone .journal-home .explore small { display:none; }
+  .phone .journal-home .explore button { padding-block:4px; }
+  .phone .journal-home .home-album { min-height:54px; }
+  .phone .journal-home .home-album :is(img,svg) { width:40px; height:40px; }
+  .phone .album-entry legend { padding-block:5px; font-size:17px; }
+  .phone .album-entry .field-label textarea { height:46px; }
+  .phone .album-entry .quick-photo { height:15dvh; }
+  .phone .album-entry .quick-photo-actions button { min-height:72px; }
+  .phone .demo-recap .recap-name p { display:none; }
+  .phone .guided:has(.demo-recap),.phone .demo-recap { gap:5px; }
+  .phone .demo-recap .photo-note { font-size:12px; }
+  .phone .demo-recap .tour-recap li div p { margin-top:1px; }
+  .phone .guided .family-feed .family-feed-card .family-feed-reaction-summary { display:none; }
+  .phone .demo-recap .tour-recap li { padding:4px 6px; }
+}

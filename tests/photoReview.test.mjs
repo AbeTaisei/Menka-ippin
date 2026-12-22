@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { trainingChallenges } from "../src/training.ts";
 import { totalExperience } from "../src/experience.ts";
-import { sampleReview, measurePhoto, comparePhoto, sampleSize } from "../src/photoReview.ts";
+import { samplePhoto, sampleAdvice, sampleReview, measurePhoto, comparePhoto, sampleSize } from "../src/photoReview.ts";
 
 function validate(result) {
   assert.equal(result.marks.reduce((sum, mark) => sum + mark.max, 0), 100);
@@ -13,20 +13,52 @@ function validate(result) {
   }
 }
 
-test("all 18 exhibit pairs explain the missing toppings and the specific improvement", () => {
+test("all 18 pairs give feedback specific to their ingredients and photo", () => {
   const praise = new Set();
   for (const dish of trainingChallenges) {
     const after = sampleReview(dish, "after");
     const before = sampleReview(dish, "before");
     validate(before);
     validate(after);
-    assert.ok(before.score < 50 && after.score >= 90);
+    assert.ok(before.score < 90 && after.score >= 90);
+    if (dish.id === "sesame") {
+      assert.match(before.next, /麺が隠れて/);
+      assert.equal(before.marks.find(mark => mark.label === "具材").points, 35);
+      assert.doesNotMatch(before.next, /麺とスープだけ/);
+    } else {
+      assert.ok(before.score < 50);
+      assert.equal(before.marks.find(mark => mark.label === "具材").points, 0);
+    }
+    assert.ok(before.next.includes(sampleAdvice(dish)));
     assert.ok(before.next.includes(dish.ingredients[1]) && before.next.includes(dish.ingredients[2]));
     assert.ok(before.marks[0].reason.includes(dish.soup));
     assert.deepEqual(sampleReview(dish, "before"), before);
     praise.add(after.next);
   }
   assert.equal(praise.size, 18);
+});
+
+test("each sample pair ends after two photos, including when restarting from an upload", () => {
+  for (const dish of trainingChallenges) {
+    const initial = samplePhoto(dish, "plain.jpg");
+    const retry = samplePhoto(dish, "plain.jpg", "before");
+    assert.equal(initial.source, "before");
+    assert.equal(retry.source, "after");
+    assert.notEqual(initial.image, retry.image);
+    assert.deepEqual(samplePhoto(dish, "plain.jpg", "upload"), initial);
+    assert.equal(samplePhoto(dish, "plain.jpg", "after"), undefined);
+    if (dish.id === "sesame") assert.equal(initial.image, "images/negi-chirasu.png");
+  }
+});
+
+test("sudachi uses its own finished photo and the changes account for the full gain", () => {
+  const dish = trainingChallenges.find(dish => dish.id === "sudachi");
+  const initial = sampleReview(dish, "before");
+  const finished = sampleReview(dish, "after");
+  assert.notEqual(samplePhoto(dish, "plain.jpg", "before").image, dish.image);
+  assert.equal(initial.score, 32);
+  assert.equal(finished.score, 95);
+  assert.deepEqual(finished.marks.map((mark, index) => mark.points - initial.marks[index].points), [0,35,15,13]);
 });
 
 function pixels(accent, shift = 0) {

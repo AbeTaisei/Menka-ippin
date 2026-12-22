@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import type { TrainingChallenge } from "./training";
 import { soupPath } from "./BowlBuilder";
-import { comparePhoto, measurePhoto, sampleReview, sampleRadius, sampleSize, type PhotoReview } from "./photoReview";
+import { comparePhoto, measurePhoto, sampleAdvice, samplePhoto, sampleReview, sampleRadius, sampleSize, type PhotoReview } from "./photoReview";
 import { pulse } from "./interaction";
 import { ActionTip } from "./TourGuide";
 
@@ -38,7 +38,7 @@ async function resize(src: string) {
   return { image: canvas.toDataURL("image/jpeg", .9), width: canvas.width, height: canvas.height };
 }
 
-async function readPhoto(file: File) {
+export async function readPhoto(file: File) {
   const url = URL.createObjectURL(file);
   try {
     return await resize(url);
@@ -72,9 +72,14 @@ export function PhotoLesson({ dish, portrait, master, round, previous, submit, b
   }, []);
 
   const own = selected?.source === "upload";
-  const firstSample = !previous || previous.result.source === "upload";
-  const example: Selection = firstSample ? { image: soupPath(dish.soup), source: "before" } : { image: dish.image, source: "after" };
-  const changedMethod = !!(previous && selected && (previous.result.source === "upload") !== own);
+  const last = previous?.result.source;
+  const example = samplePhoto(dish, soupPath(dish.soup), last);
+  const personalOnly = last === "after";
+  const changedMethod = !!(previous && selected && (last === "upload") !== own);
+  const attemptNumber = personalOnly || changedMethod ? 1 : round;
+  const reference = !previous || personalOnly;
+  const demo = !!selected && !own;
+  const sampleLabel = last === "upload" ? "サンプルで最初から" : last === "before" ? "仕上げた写真を使う" : "1杯目の写真を使う";
 
   const choose = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -124,40 +129,51 @@ export function PhotoLesson({ dish, portrait, master, round, previous, submit, b
     }
   };
 
-  return <main className="photo-lesson" aria-busy={busy}>
+  return <main className="photo-lesson" data-sample={!!example && last !== "upload"} aria-busy={busy}>
     <div className="photo-brief">{portrait}<div>
-      <small>{master} ・ {changedMethod ? 1 : round}杯目</small>
-      <h1>{dish.shortTitle}</h1>
+      <small>{master}からの依頼</small>
+      <h1>{dish.shortTitle} <span>{attemptNumber}杯目</span></h1>
     </div></div>
-    <figure className="photo-frame" data-selected={!!selected} data-personal={selected ? own : previous?.result.source === "upload"}>
-      <img key={selected?.source ?? "target"} src={selected?.image ?? previous?.image ?? dish.image}
-        alt={selected ? "提出する一杯" : previous ? "前回提出した一杯" : dish.title + "のお手本"} />
+    <p className="master-request">{dish.message}</p>
+    <figure className="photo-frame" data-selected={!!selected} data-personal={selected ? own : last === "upload"}>
+      <img key={selected?.source ?? "target"} src={selected?.image ?? (reference ? dish.image : previous.image)}
+        alt={selected ? "提出する一杯" : reference ? dish.title + "の完成例" : "前回提出した一杯"} />
       {own && <svg className="photo-area" viewBox={"0 0 " + selected.width + " " + selected.height} aria-hidden="true">
         <circle cx={selected.width / 2} cy={selected.height / 2} r={Math.min(selected.width, selected.height) * sampleRadius}
           fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />
       </svg>}
       <figcaption>{selected ? own ? "あなたの写真" : "サンプル写真"
-        : previous ? "前の一杯 ・ " + previous.result.score + "点" : "お手本"}</figcaption>
-      {!selected && !previous && <p>{dish.soup}スープ ・ {dish.ingredients.slice(1).join(" ・ ")}</p>}
+        : reference ? "お題の完成例" : "前の一杯 ・ " + previous.result.score + "点"}</figcaption>
+      {!selected && reference && <p>{dish.soup}スープ ・ {dish.ingredients.slice(1).join(" ・ ")}</p>}
+      {demo && <p>{example?.label}</p>}
     </figure>
-    {!selected && previous && <p className="photo-reminder">{previous.result.next}</p>}
+    {!selected && !reference && <p className="photo-reminder">{previous.result.source === "before" ? sampleAdvice(dish) : previous.result.next}</p>}
     {error && <p role="alert" className="photo-error">{error}</p>}
     {selected ? <>
       <p className="photo-note" aria-live="polite">{own
         ? "白い円の中の色や明暗を見本と比べます。具材や味は判定しません。"
-        : "サンプル写真に合わせた講評例を表示します。"}</p>
+        : "デモ用の写真です。提出すると師匠の講評例が出ます。"}</p>
       {changedMethod && <p className="photo-reminder">採点の基準が変わるので、1杯目から比べます。</p>}
-      <ActionTip when={!busy && !error}>{own ? "この写真でよければ提出" : "この一杯を師匠に見せよう"}</ActionTip>
+      <ActionTip when={!busy && !error}>{attemptNumber > 1 ? "提出して1杯目と比べよう" : "この一杯を師匠に見せよう"}</ActionTip>
       <button className="primary-button full-button" disabled={busy} onClick={send}>
         {busy ? "写真を比較中…" : "師匠に写真を提出する →"}</button>
       <ActionTip when={!!error}>別の写真を選ぼう</ActionTip>
       <button className="outline-button full-button" disabled={busy} onClick={() => { select(undefined); setError(""); }}>写真を選び直す</button>
     </> : <>
-      <ActionTip when={!busy && previous?.result.source === "upload"}>別の写真を選んで比べよう</ActionTip>
+      {example && <>
+        <ActionTip when={!busy && last !== "upload"}>{last === "before" ? "助言を試した2杯目を選ぼう" : "まずはサンプルで挑戦"}</ActionTip>
+        <button className="photo-example" disabled={busy} onClick={() => { setError(""); select(example); pulse(); }}>
+          <img src={example.image} alt="" />
+          <span><small>{example.label}（例）</small>
+            <strong>{sampleLabel}</strong></span><span aria-hidden="true">›</span>
+        </button>
+      </>}
+      {personalOnly && <p className="photo-reminder">サンプルの比較は完了です。自分の写真で新しく1杯目から試せます。</p>}
+      <ActionTip when={!busy && (personalOnly || last === "upload")}>{personalOnly ? "自分の写真で挑戦" : "別の写真を選んで比べよう"}</ActionTip>
       <div className="photo-inputs">
         <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={choose} aria-label="カメラで撮る" />
         <input ref={photos} type="file" accept="image/*" hidden onChange={choose} aria-label="端末の写真" />
-        <button className="primary-button" disabled={busy} onClick={() => camera.current?.click()}>
+        <button className={example && last !== "upload" ? "outline-button" : "primary-button"} disabled={busy} onClick={() => camera.current?.click()}>
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M3 7h4l2-3h6l2 3h4v13H3z" /><circle cx="12" cy="13" r="4" /></svg>撮影する</button>
         <button className="outline-button" disabled={busy} onClick={() => photos.current?.click()}>
@@ -165,12 +181,6 @@ export function PhotoLesson({ dish, portrait, master, round, previous, submit, b
             <rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8" cy="8" r="1.5" /><path d="m4 18 5-5 3 3 5-6 4 5" /></svg>写真を選ぶ</button>
       </div>
       <p className="photo-note" role="status">{busy ? "写真を読み込み中…" : "端末内で比較。写真は送信・保存しません。"}</p>
-      <ActionTip when={!busy && previous?.result.source !== "upload"}>{firstSample ? "まずは具材をのせる前の一杯" : "助言を生かした一杯で再挑戦"}</ActionTip>
-      <button className="photo-example" disabled={busy} onClick={() => { setError(""); select(example); pulse(); }}>
-        <img src={example.image} alt="" />
-        <span><small>{firstSample ? "サンプル・麺とスープだけ" : "サンプル・具材をのせた一杯"}</small>
-          <strong>{firstSample ? "1杯目の写真を使う" : "仕上げた写真を使う"}</strong></span><span aria-hidden="true">›</span>
-      </button>
       {!previous && <button className="photo-alternate" disabled={busy} onClick={board}>画面で盛り付けを試す</button>}
     </>}
   </main>;

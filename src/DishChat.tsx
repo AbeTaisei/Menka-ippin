@@ -33,7 +33,9 @@ export function DishChat({ person, owner, messages, send, switchUser, remove, gu
   const [value, setValue] = useState("");
   const log = useRef<HTMLDivElement>(null);
   const lastCount = useRef(messages.length);
-  const suggestions = owner ? ["ありがとう！", "今度一緒に作ろう"] : ["おいしそう！", "コツを教えて！"];
+  const suggestions = owner
+    ? [messages.length ? "ありがとう！" : "盛り付け、どうかな？", "今度一緒に作ろう"]
+    : ["おいしそう！", "コツを教えて！"];
   const limit = 160;
   useLayoutEffect(() => {
     const container = log.current;

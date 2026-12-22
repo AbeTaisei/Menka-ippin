@@ -57,6 +57,23 @@
 .chapter-cue .tour-steps > span + span::before { color:#ffda97; margin-right:9px; }
 .chapter-cue .tour-steps [aria-current=step] { color:#ffda97; }
 .chapter-cue .cue-story { font-size:16px; margin:0; }
+.signature-seal { position:relative; display:grid; justify-items:center; width:min(75%,260px); gap:12px; margin-bottom:8px; }
+.signature-seal img {
+  width:100%; height:clamp(112px,22dvh,202px); object-fit:cover; border:6px solid #fff5de; border-radius:5px;
+  box-shadow:0 7px 16px #29030866; transform:rotate(-2deg);
+}
+.signature-seal b {
+  position:absolute; top:-14px; right:-20px; transform:rotate(9deg); padding:6px; font:700 15px/1.3 "Kaisei Decol",serif;
+  border:4px double #9c3223; border-radius:7px; background:#fff2ce; color:#8b1d17; box-shadow:0 3px 7px #26070c35;
+}
+.signature-seal > span { font:700 20px/1.4 "Kaisei Decol",serif; text-wrap:balance; overflow-wrap:anywhere; }
+@media(prefers-reduced-motion:no-preference) {
+  .chapter-cue:not(.opening) .signature-seal b { animation:ink-hit .4s .2s both; }
+}
+@media(max-height:620px) {
+  .chapter-cue:has(.signature-seal) { gap:8px; }
+  .signature-seal { gap:6px; margin-bottom:0; }
+}
 .tour-switch { min-height:44px; justify-content:center; color:var(--wine); font-size:16px; gap:9px; font-weight:700; }
 .tour-switch span {
   display:flex; align-items:center; padding:3px; width:39px; height:24px;
@@ -91,7 +108,6 @@
 .action-tip > span svg { width:21px; height:21px; color:#6c3212; flex-shrink:0; }
 .phone .action-tip + button:enabled:not(:focus-visible),
 .action-tip + .family-feed > button:first-child:not(:focus-visible),
-.action-tip + .tour-bowls button:not(:focus-visible),
 .action-tip + .chat-suggestions button:enabled:not(:focus-visible),
 .action-tip ~ form .chat-send:enabled:not(:focus-visible),
 .recipe-choices button[data-example=true]:not(:focus-visible) {
@@ -102,11 +118,7 @@
 .bowl-builder .action-tip + :is(.soup-label,.prep-label) { display:none; }
 .tray-panel .action-tip { margin-bottom:3px; }
 .lesson-finish .action-tip { margin-bottom:12px; }
-.tour-original { display:grid; gap:10px; }
-.tour-original img { width:100%; height:clamp(116px,22dvh,190px); object-fit:cover; border-radius:14px; }
 .photo-lesson .action-tip { margin-top:3px; }
-.phone .guided .supreme-paper > .full-button { position:static; margin:0; box-shadow:0 3px #5d1421; }
-.guided .supreme-paper > .action-tip { margin-block:5px 12px; }
 .tour-ingredients summary { padding:11px 0; min-height:43px; color:var(--wine); font-size:14px; font-weight:700; cursor:pointer; }
 .phone .tour-ingredients .supreme-composition { margin-bottom:10px; }
 .recipe-controls .action-tip { margin:8px 0 10px; }
@@ -115,7 +127,6 @@
 .guided .recipe-entry input { min-width:0; flex:1; }
 .guided .recipe-entry .action-tip { flex:0 0 auto; margin:0; }
 .guided .recipe-entry:focus-within .action-tip { display:none; }
-.tour-selected { display:grid; place-items:center; color:#45653d; min-height:34px; font-size:14px; font-weight:600; }
 .tour-compare { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); text-align:center; }
 .tour-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:stretch; }
 .tour-pair article { position:relative; display:flex; }
@@ -133,11 +144,6 @@
 .tour-pair .view-photo::before { content:""; width:14px; height:14px; border:2px solid white; border-radius:50%; transform:translate(-2px,-2px); }
 .tour-pair .view-photo::after { content:""; position:absolute; top:23px; left:21px; width:8px; height:2px; border-radius:2px; background:white; transform:rotate(45deg); }
 .phone .tour-compare .full-button { margin:4px 0 0; }
-.tour-bowls { display:grid; gap:14px; }
-.guided .tour-bowls .bowl-choice b {
-  display:grid; place-items:center; width:32px; height:32px; background:#faebd2; color:var(--wine); border-radius:50%;
-}
-.guided .tour-bowls [aria-pressed=true] b { color:white; background:var(--wine); }
 .shared-note { font-size:14px; font-weight:700; color:#3a633e; }
 .guided .family-community-home .action-tip { margin:0 0 12px; }
 .phone .guided .family-feed-card[data-mine=true] { cursor:pointer; }
@@ -147,7 +153,7 @@
 .dish-chat:has(.action-tip) .chat-log:empty { padding:0; }
 .ink-tray .action-tip { margin-bottom:12px; }
 .demo-recap {
-  display:grid; align-content:center; text-align:center; gap:clamp(14px,3.4dvh,32px);
+  display:grid; grid-template-columns:minmax(0,1fr); min-width:0; align-content:center; text-align:center; gap:clamp(14px,3.4dvh,32px);
   min-height:calc(100dvh - var(--frame) - 112px - env(safe-area-inset-bottom));
 }
 .demo-recap .recap-name h1 {
@@ -158,7 +164,7 @@
 .demo-recap .recap-message { font:700 clamp(17px,5vw,21px)/1.6 "Kaisei Decol",serif; color:var(--wine); }
 .demo-recap .photo-note { font-size:13px; }
 .demo-recap .museum-end { text-decoration:underline; text-underline-offset:.25em; }
-.tour-recap { text-align:left; display:grid; margin:0; padding:0; list-style:none; border:1px solid #decbb2; border-radius:14px; background:#fffdf8; }
+.tour-recap { text-align:left; display:grid; grid-template-columns:minmax(0,1fr); margin:0; padding:0; list-style:none; border:1px solid #decbb2; border-radius:14px; background:#fffdf8; }
 .tour-recap li { display:flex; align-items:center; gap:12px; padding:12px; }
 .tour-recap li + li { border-top:1px solid #e4d4bd; }
 .tour-recap li::after {
@@ -169,8 +175,8 @@
 .tour-recap small { display:block; color:var(--wine); font-weight:600; font-size:13px; margin-bottom:3px; }
 .tour-recap strong { font-size:16px; }
 .tour-recap li div { min-width:0; }
-.tour-recap li :is(strong,p) { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.tour-recap li:last-child strong { white-space:normal; }
+.tour-recap li :is(strong,p) { display:block; white-space:normal; overflow-wrap:anywhere; }
+.tour-recap li div p { margin:3px 0 0; font-size:14px; line-height:1.45; }
 @media(max-width:360px) {
   .tour-toolbar, .tour-steps { gap:3px; font-size:12px; }
   .tour-toolbar { padding-left:6px; }
@@ -183,15 +189,8 @@
   .action-tip > span { min-height:29px; font-size:13px; padding-block:3px; }
   .action-tip > span svg { width:19px; height:19px; }
   .training-home > .action-tip { margin:3px 0 7px; }
-  .tour-selected { min-height:30px; font-size:13px; }
-  .phone .guided:has(.tour-compare,.supreme-detail,.thread-page,.lesson-round,.tour-bowls) { gap:6px; }
+  .phone .guided:has(.tour-compare,.signature-bowl,.thread-page,.lesson-round,.signature-share) { gap:6px; }
   .guided .photo-frame img { height:clamp(108px,22dvh,160px); }
-  .guided .supreme-hero { height:clamp(101px,18dvh,136px); }
-  .guided .supreme-detail .recipe-tip { margin-bottom:6px; }
-  .guided .supreme-paper { padding-block:6px 12px; }
-  .guided .supreme-composition > div { min-height:26px; }
-  .phone .guided .supreme-composition :is(dt,dd) { padding-block:3px; }
-  .guided .supreme-paper .action-tip { margin-block:0 9px; }
   .tour-compare { gap:10px; }
   .guided .supreme-editor .recipe-extra summary { padding-block:6px; }
   .guided .thread-post .family-detail-photo { width:23%; }
@@ -200,6 +199,56 @@
 @media(prefers-reduced-motion:no-preference) {
   .action-tip > span { animation:tip-in .22s cubic-bezier(.19,.86,.34,1.24) both; }
   .action-tip svg { animation:guide-hand .8s ease-in-out .25s 2; transform-origin:bottom center; }
+}
+.guided .workshop-later {
+  display:flex; gap:9px; align-items:center; margin:6px 0 14px; color:#76482e;
+  font:700 clamp(15px,4.3vw,18px)/1.6 "Kaisei Decol",serif;
+}
+.workshop-later::before,.workshop-later::after { content:""; flex:1; border-top:1px solid #d1b895; }
+@media(max-height:680px) { .guided .workshop-later { margin:3px 0 8px; } }
+
+.tour-pair button > .workshop-title { font-size:14px; line-height:1.45; padding:0 5px 5px; color:var(--wine); overflow-wrap:anywhere; }
+.workshop-ideas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.workshop-ideas button {
+  display:flex; flex-direction:column; align-items:stretch; justify-content:center; text-align:center;
+  color:var(--ink); background:#fffaf0; border:1px solid #b48860; border-radius:13px;
+  overflow:hidden; min-height:76px; padding:0; box-shadow:0 3px #caa880;
+}
+.workshop-ideas img { width:100%; height:clamp(68px,12dvh,110px); object-fit:cover; object-position:50% 61%; }
+.workshop-ideas strong { padding:9px 2px 3px; font-size:clamp(13px,3.8vw,16px); }
+.workshop-ideas span { color:var(--wine); font-weight:700; padding:0 2px 10px; font-size:clamp(12px,3.45vw,14px); }
+.workshop-ideas button:is(:hover,:focus-visible) { border-color:var(--wine); background:#ffefdf; }
+.workshop-ideas button:active { transform:translateY(2px); box-shadow:0 1px #b48860; }
+.workshop-source { position:relative; margin:0; border-radius:12px; overflow:hidden; }
+.workshop-source img { width:100%; height:clamp(92px,18dvh,160px); object-fit:cover; }
+.workshop-source figcaption { position:absolute; inset:auto 0 0; padding:22px 8px 7px; font-weight:700; color:white; background:linear-gradient(transparent,#2c1a0bf0); font-size:14px; }
+@media(max-height:720px), (max-width:360px) {
+  .tour-pair button > .workshop-title { font-size:13px; }
+  .workshop-ideas { gap:7px; }
+  .workshop-ideas img { height:clamp(60px,11dvh,80px); }
+  .workshop-ideas strong { padding:5px 1px 1px; }
+  .workshop-ideas span { padding-bottom:5px; }
+}
+
+.phone .guided .supreme-editor { grid-template-columns:minmax(0,1fr) auto; }
+.guided .supreme-editor > * { grid-column:1/-1; }
+.guided .supreme-editor:not(:has(details[open])) > .recipe-extra { grid-column:auto; }
+.workshop-expand { min-height:42px; font-size:15px; font-weight:700; color:var(--wine); }
+.tour-pair .workshop-title { text-wrap:balance; }
+@media(min-width:361px) and (min-height:721px) {
+  .guided .supreme-editor:has(.workshop-expand[aria-expanded=false]) .recipe-heading {
+    grid-template-columns:clamp(84px,13dvh,116px) minmax(0,1fr);
+  }
+}
+@media(min-width:500px) and (max-height:810px) {
+  .guided .workshop-later + .supreme-hero { height:20dvh; }
+  .workshop-ideas img { height:10dvh; }
+}
+@media(max-height:600px) {
+  .guided .supreme-editor .recipe-controls { padding-bottom:6px; }
+  .guided .recipe-choices { margin-top:6px; gap:5px; }
+  .guided .supreme-editor .recipe-fields { gap:3px; }
+  .guided .tour-ingredients summary { min-height:40px; padding-block:9px; }
 }
 @keyframes tip-in { from { opacity:0; translate:0 4px; scale:.94; } to { opacity:1; translate:0 0; scale:1; } }
 @keyframes guide-hand { 50% { transform:translateY(-2px) rotate(-9deg); } }

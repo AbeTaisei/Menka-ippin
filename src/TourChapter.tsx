@@ -1,27 +1,37 @@
+import type { MasterId } from "./training";
+
 export const chapters = {
-  lesson: {
+  daily: {
     number: "第一章",
+    title: "ラーメンを作る",
+    summary: "昼の一杯を写真で記録",
+    steps: ["写真", "ひと言", "記録"],
+    prompt: <><span>お昼に作ったラーメン。</span><span>写真にひと言、工夫を添えてみよう。</span></>,
+    action: "写真を選ぶ",
+  },
+  lesson: {
+    number: "第二章",
     title: "師匠との修行",
-    summary: "写真でコツを学び、再挑戦",
+    summary: "お題に挑戦し、技を磨く",
     steps: ["お題", "提出", "再挑戦"],
-    prompt: "師匠の助言で、二杯目はどう変わる？",
+    prompt: "盛り付けを工夫すると、同じ一杯がどう変わる？",
     action: "お題を見る",
   },
   myBowl: {
-    number: "第二章",
+    number: "第三章",
     title: "私の一杯",
-    summary: "試作を比べてレシピを残す",
-    steps: ["レシピ", "試作", "比較"],
-    prompt: "麺を変えて、自分好みの一杯を探そう。",
-    action: "レシピを見る",
+    summary: "今の自分にとって一番の味",
+    steps: ["選ぶ", "工夫", "決定"],
+    prompt: <><span>いつもの味、修行でできた一杯、</span><span>新しく作る一杯。</span><span>今のあなたの一番は？</span></>,
+    action: "私の一杯を選ぶ",
   },
   exhibitShare: {
-    number: "第三章",
+    number: "第四章",
     title: "みんなに共有",
-    summary: "一杯の写真から家族と話す",
+    summary: "写真で親子の会話が始まる",
     steps: ["共有", "投稿", "感想"],
-    prompt: "できた一杯を家族に見せて、感想を交わそう。",
-    action: "一杯を選ぶ",
+    prompt: <><span>この一杯に込めたこだわりを</span><span>家族に伝えよう。</span></>,
+    action: "共有内容を確認する",
   },
 } as const;
 
@@ -29,6 +39,15 @@ export type Chapter = keyof typeof chapters;
 export const stages = Object.keys(chapters) as Chapter[];
 
 const artwork = {
+  daily: <>
+    <circle cx="48" cy="48" r="47" fill="#f9e8bd" stroke="none" />
+    <path d="M15 37q0-6 6-6h12l6-9h18l6 9h12q6 0 6 6v29q0 7-7 7H22q-7 0-7-7Z" fill="#fffaf0" />
+    <circle cx="48" cy="51" r="18" fill="#b83e38" />
+    <circle cx="48" cy="51" r="12" fill="#f8df99" />
+    <path d="M38 50h20q-2 9-10 9t-10-9Z" fill="#fffaf0" strokeWidth="2" />
+    <path d="M43 47q-3-3 0-5m6 5q-3-3 0-5m6 5q-3-3 0-5" strokeWidth="2" />
+    <circle cx="71" cy="39" r="3" fill="#498577" stroke="none" />
+  </>,
   myBowl: <>
     <circle cx="48" cy="48" r="47" fill="#f9e4df" stroke="none" />
     {/* 湯気、箸、海苔と味玉 */}
@@ -57,8 +76,8 @@ const artwork = {
   </>,
 };
 
-export function ChapterIcon({ stage }: { stage: Chapter }) {
-  if (stage === "lesson") return <img className="chapter-icon mentor-mark" src="images/masters/gen.jpg" alt="" />;
+export function ChapterIcon({ stage, master = "gen" }: { stage: Chapter; master?: MasterId }) {
+  if (stage === "lesson") return <img className="chapter-icon mentor-mark" src={`images/masters/${master}.jpg`} alt="" />;
   return <svg aria-hidden="true" className="chapter-icon" viewBox="0 0 96 96"
     fill="none" stroke="#482b21" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
     {artwork[stage]}

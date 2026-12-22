@@ -10,7 +10,7 @@ function review(source: PhotoSource, next: string, marks: PhotoMark[]): PhotoRev
 
 // 展示用の完成写真だけに対応した講評。来場者の写真には使わない。
 const notes: Record<string, [string, string]> = {
-  sudachi: ["すだちの輪が重なり、ねぎの濃い緑が淡い塩スープに映えたね。", "奥の一枚を少しずらすと、果肉の模様がもっと見えるよ。"],
+  sudachi: ["すだちとねぎを左右に分けたね。黄色い麺に緑が映えるよ。", "奥の一枚をもう少し上にずらすと、果肉もよく見えるよ。"],
   sesame: ["ねぎを片側に寄せたおかげで、油をまとった麺のつやが引き立ったよ。", "ねぎの山を少しほぐすと、高さが出るよ。"],
   yakitori: ["焼き目を上にして並べたね。ねぎの緑が焼き鳥の照りを引き立てているよ。", "真ん中のねぎを少し奥にずらすと、焼き目がつながって見えるよ。"],
   nori: ["奥に立てたのりが扇形に開いたね。手前の麺もよく見えるよ。", "のりの間をもう少し開けて、一枚ずつの輪郭を出そう。"],
@@ -30,21 +30,65 @@ const notes: Record<string, [string, string]> = {
   curry: ["かぼちゃの黄となすの紫が分かれて、焼き目もよく見えるね。", "なすをもう少し開くと、切り口の焼き色も見せられるよ。"],
 };
 
+// 写真に合わせた講評例。アップロードした写真の判定には使わない。
+const fixes: Record<string, string> = {
+  "sudachi": "左にすだちを少しずつ重ねて、右の麺にねぎを添えよう。",
+  "sesame": "ごま油を絡めた刻みねぎを片側に寄せて、麺のつやを見せよう。",
+  "yakitori": "焼き鳥は焼き目を上にして一列に。ねぎは真ん中に少しだけ。",
+  "nori": "焼きのりは奥に扇形に立てて、手前にねぎを添えよう。",
+  "sprouts": "ゆでもやしは中央に高く盛って、ねぎは手前に添えよう。",
+  "sweetcorn": "コーンを片側に寄せ、ねぎの緑を隣に置こう。",
+  "egg-miso": "半熟卵は黄身を上に向けて並べよう。隣にねぎを添えると映えるよ。",
+  "corn": "コーンを真ん中に集めて、バターが沈まないように上にのせよう。",
+  "spicy": "肉味噌は中央にひと山。てっぺんにねぎを添えよう。",
+  "tomato": "ミニトマトを輪に並べて、真ん中に粉チーズをふろう。",
+  "lemon": "蒸し鶏は中央にふんわり盛って、手前にレモンを重ねよう。",
+  "shiitake": "しいたけは焼き色を上にして、白い長ねぎと並べよう。",
+  "chashu": "チャーシューを少しずつずらして扇形に。ねぎは真ん中に盛ろう。",
+  "tanmen": "季節の野菜を山にして、きくらげの黒が見えるように盛ろう。",
+  "aroma": "香味油を回しかけたら、香味野菜をふんわり盛ろう。",
+  "tantan": "青梗菜を片側に沿わせて、ラー油で赤い輪を描こう。",
+  "shrimp": "殻付き海老を手前に並べ、香菜は身が隠れないように置こう。",
+  "curry": "かぼちゃとなすは焼き目を上にして、扇形に広げよう。",
+};
+
+export function samplePhoto(dish: TrainingChallenge, plainBowl: string, previous?: PhotoSource) {
+  // 完成例をもう一度提出しても新しい比較にならない。
+  if (previous === "after") return;
+  if (previous === "before") return {
+    source: "after" as const,
+    image: dish.id === "sudachi" ? "images/training/sudachi-finish.jpg" : dish.image,
+    label: dish.id === "sesame" ? "ねぎを片側に寄せた一杯" : dish.id === "sudachi" ? "すだちとねぎを添えた一杯" : "具材を盛り付けた一杯",
+  };
+  return {
+    source: "before" as const,
+    image: dish.id === "sesame" ? "images/negi-chirasu.png" : plainBowl,
+    label: dish.id === "sesame" ? "ねぎを全体に散らした一杯" : "麺とスープだけの一杯",
+  };
+}
+
+export function sampleAdvice(dish: TrainingChallenge) {
+  return fixes[dish.id];
+}
+
 export function sampleReview(dish: TrainingChallenge, source: "before" | "after") {
   const [, main, garnish] = dish.ingredients;
   const [praise, tip] = notes[dish.id];
   const finished = source === "after";
-  const missing = "主役の" + main + "と" + garnish + "がまだないね。";
-  return review(source, finished ? praise : missing + dish.coaching, [
-    { label: "スープ", points: 25, max: 25, reason: "この見本はお題と同じ" + dish.soup + "スープ。" },
-    { label: "具材", points: finished ? 35 : 0, max: 35, reason: finished
+  const scattered = dish.id === "sesame" && !finished;
+  const advice = scattered ? "麺が隠れているね。" : "具がなくて寂しいね。";
+  return review(source, finished ? praise : advice + fixes[dish.id], [
+    { label: "スープ", points: 25, max: 25, reason: "お題どおりの" + dish.soup + "スープだね。" },
+    { label: "具材", points: finished || scattered ? 35 : 0, max: 35, reason: finished || scattered
       ? main + "で25点、" + garnish + "で10点。二つともそろったね。"
-      : "麺とスープだけ。" + main + "の25点と" + garnish + "の10点が足りないよ。" },
+      : main + "がなくて25点、" + garnish + "がなくて10点の減点だよ。" },
     { label: "盛り付け", points: finished ? 20 : 5, max: 25, reason: finished
       ? "あと5点で満点！ " + tip
-      : "麺を寄せた分で5点。空いたところに" + main + "を盛ろう。" },
-    { label: "彩り", points: finished ? 15 : 2, max: 15, reason: finished
-      ? praise : "麺とスープの色だけで単調だね。" + garnish + "を添えて、色やつやに変化を出そう。" },
+      : scattered ? "ねぎを均一に散らせたね。片側に余白を作ると麺も主役になるよ。"
+      : "麺を寄せて余白を作れたね。そこに" + main + "を盛ると、主役が際立つよ。" },
+    { label: "彩り", points: finished ? 15 : scattered ? 8 : 2, max: 15, reason: finished
+      ? praise : scattered ? "緑が全体に散って、麺との色の境目がぼんやりしているよ。"
+      : "麺とスープだけで色が単調だね。具で色やつやに変化を出そう。" },
   ]);
 }
 
